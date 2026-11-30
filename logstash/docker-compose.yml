@@ -1,0 +1,52 @@
+# A local Elasticsearch + Logstash + Kibana to receive praam-gtfs's logs.
+#
+#   docker compose -f logstash/docker-compose.yml up -d
+#   QUARKUS_LOG_SOCKET_ENABLED=true ./gradlew quarkusDev
+#
+# Kibana: http://localhost:5601 (Discover, data view "logs-praam_gtfs-*").
+# For local use only: Elasticsearch security is turned off.
+name: praam-gtfs-logging
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ELK_VERSION:-8.17.4}
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 30
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:${ELK_VERSION:-8.17.4}
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - LS_JAVA_OPTS=-Xms256m -Xmx256m
+    ports:
+      # The tcp input praam-gtfs sends to (quarkus.log.socket.endpoint)
+      - "4560:4560"
+    volumes:
+      - ./config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - ./pipeline:/usr/share/logstash/pipeline:ro
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${ELK_VERSION:-8.17.4}
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+
+volumes:
+  elasticsearch-data:

@@ -1,0 +1,5 @@
+# Logstash settings for the praam-gtfs pipeline (logstash/pipeline/)
+http.host: "0.0.0.0"
+path.config: /usr/share/logstash/pipeline
+# No X-Pack monitoring: the local stack has no license or credentials for it
+xpack.monitoring.enabled: false

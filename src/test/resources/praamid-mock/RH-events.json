@@ -1,0 +1,2305 @@
+{
+  "totalCount": 197,
+  "items": [
+    {
+      "uid": "1250949093207673255508935398706983301856",
+      "dtstart": "2026-11-30T22:00:00.000+0200",
+      "dtend": "2026-11-30T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 63,
+        "bc": 275,
+        "sv": 39,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "74842251889771788019428948723936366868",
+      "dtstart": "2026-12-02T22:00:00.000+0200",
+      "dtend": "2026-12-02T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 63,
+        "bc": 275,
+        "sv": 39,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1344790055262252107258443681074087001236",
+      "dtstart": "2026-12-10T10:00:00.000+0200",
+      "dtend": "2026-12-10T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 104,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "276296855479927447086015297062874545153",
+      "dtstart": "2026-12-10T16:00:00.000+0200",
+      "dtend": "2026-12-10T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "460540972393596768097895699227999861618",
+      "dtstart": "2026-12-12T06:30:00.000+0200",
+      "dtend": "2026-12-12T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 105,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "161788076098354919800269801706015575017",
+      "dtstart": "2026-12-12T13:00:00.000+0200",
+      "dtend": "2026-12-12T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "394893844732774142321897827110583700963",
+      "dtstart": "2026-12-08T06:30:00.000+0200",
+      "dtend": "2026-12-08T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 105,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1107196738035377214899406890853104195713",
+      "dtstart": "2026-12-08T10:00:00.000+0200",
+      "dtend": "2026-12-08T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 105,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "738437435442576933546906977877310906290",
+      "dtstart": "2026-11-27T19:00:00.000+0200",
+      "dtend": "2026-11-27T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 422,
+        "bc": 350,
+        "sv": 42,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "155928429207153831150269953862568732081",
+      "dtstart": "2026-12-03T10:00:00.000+0200",
+      "dtend": "2026-12-03T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 103,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "668191336379335373785013216948764315937",
+      "dtstart": "2026-12-10T19:00:00.000+0200",
+      "dtend": "2026-12-10T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 98,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "877430600153937972669806966370802659446",
+      "dtstart": "2026-12-12T19:00:00.000+0200",
+      "dtend": "2026-12-12T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 103,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "345472883518179929896478034831206121116",
+      "dtstart": "2026-12-07T06:30:00.000+0200",
+      "dtend": "2026-12-07T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 105,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "948438971849192326048466026027918479325",
+      "dtstart": "2026-12-07T13:00:00.000+0200",
+      "dtend": "2026-12-07T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "553942558845540514527966987099058998994",
+      "dtstart": "2026-12-09T19:00:00.000+0200",
+      "dtend": "2026-12-09T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 100,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1333274408488952846803594678167012440287",
+      "dtstart": "2026-12-11T06:30:00.000+0200",
+      "dtend": "2026-12-11T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 105,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "54477957255421431276247954423021422391",
+      "dtstart": "2026-12-11T10:00:00.000+0200",
+      "dtend": "2026-12-11T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 104,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "767435041602000152105390185001927514685",
+      "dtstart": "2026-12-09T22:00:00.000+0200",
+      "dtend": "2026-12-09T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 63,
+        "bc": 275,
+        "sv": 39,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "552730136483793523703387455201115253119",
+      "dtstart": "2026-12-11T20:30:00.000+0200",
+      "dtend": "2026-12-11T21:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1215626106897326076113050855091911203774",
+      "dtstart": "2026-12-11T17:30:00.000+0200",
+      "dtend": "2026-12-11T18:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 473,
+        "bc": 350,
+        "sv": 97,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "57482836583590658565822166063435832244",
+      "dtstart": "2026-11-30T06:30:00.000+0200",
+      "dtend": "2026-11-30T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 98,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "65712811438658156225021521055872543249",
+      "dtstart": "2026-12-02T06:30:00.000+0200",
+      "dtend": "2026-12-02T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 102,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "455029743197702453033258961205193069268",
+      "dtstart": "2026-12-01T06:30:00.000+0200",
+      "dtend": "2026-12-01T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 98,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "224295497498440427410311909189503219583",
+      "dtstart": "2026-12-01T10:00:00.000+0200",
+      "dtend": "2026-12-01T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 485,
+        "bc": 350,
+        "sv": 104,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "748304985948103693603510465457909388168",
+      "dtstart": "2026-12-04T06:30:00.000+0200",
+      "dtend": "2026-12-04T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 96,
+        "bv": 9,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "376332902990625421140947232018027637165",
+      "dtstart": "2026-12-06T11:30:00.000+0200",
+      "dtend": "2026-12-06T12:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "328157133041488804214146491612406351240",
+      "dtstart": "2026-12-12T23:00:00.000+0200",
+      "dtend": "2026-12-13T00:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "747095446045817224880652499183571525162",
+      "dtstart": "2026-11-30T16:00:00.000+0200",
+      "dtend": "2026-11-30T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 81,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "700567386526701614854020357706629999859",
+      "dtstart": "2026-12-06T16:00:00.000+0200",
+      "dtend": "2026-12-06T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "608906090700472376742170981243650720925",
+      "dtstart": "2026-12-10T06:30:00.000+0200",
+      "dtend": "2026-12-10T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 105,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1011920784817572052938642841835480030326",
+      "dtstart": "2026-12-10T13:00:00.000+0200",
+      "dtend": "2026-12-10T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 103,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1040307612715676011354990451935759775576",
+      "dtstart": "2026-12-10T22:00:00.000+0200",
+      "dtend": "2026-12-10T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "980047200905724221561522613534333147568",
+      "dtstart": "2026-12-08T16:00:00.000+0200",
+      "dtend": "2026-12-08T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1082081248706325747937505268734266103181",
+      "dtstart": "2026-12-07T22:00:00.000+0200",
+      "dtend": "2026-12-07T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 63,
+        "bc": 275,
+        "sv": 39,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "431699706598419579648896508969179895677",
+      "dtstart": "2026-11-14T13:00:00.000+0200",
+      "dtend": "2026-11-14T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 464,
+        "bc": 350,
+        "sv": 92,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "498636558629148744305898369573887571829",
+      "dtstart": "2026-11-16T22:00:00.000+0200",
+      "dtend": "2026-11-16T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 59,
+        "bc": 275,
+        "sv": 35,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "127079115071349384648796366655424574934",
+      "dtstart": "2026-11-16T06:30:00.000+0200",
+      "dtend": "2026-11-16T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 97,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "778907816463083479669458043464191605251",
+      "dtstart": "2026-11-20T06:30:00.000+0200",
+      "dtend": "2026-11-20T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 480,
+        "bc": 350,
+        "sv": 78,
+        "bv": 4,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "896239002577545284796188087010482561957",
+      "dtstart": "2026-11-18T16:00:00.000+0200",
+      "dtend": "2026-11-18T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 474,
+        "bc": 350,
+        "sv": 60,
+        "bv": 0,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "450434916289180365253544988571263759889",
+      "dtstart": "2026-11-18T22:00:00.000+0200",
+      "dtend": "2026-11-18T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 63,
+        "bc": 275,
+        "sv": 39,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "586964769618344665706074205476039726767",
+      "dtstart": "2026-11-17T13:00:00.000+0200",
+      "dtend": "2026-11-17T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 94,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1128758260477958820842968576353823536996",
+      "dtstart": "2026-11-17T19:00:00.000+0200",
+      "dtend": "2026-11-17T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 473,
+        "bc": 350,
+        "sv": 62,
+        "bv": 1,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1288593987069756790858617636003596646061",
+      "dtstart": "2026-11-17T10:00:00.000+0200",
+      "dtend": "2026-11-17T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 94,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "849550953513974886328644697388476713748",
+      "dtstart": "2026-11-19T10:00:00.000+0200",
+      "dtend": "2026-11-19T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 478,
+        "bc": 350,
+        "sv": 90,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "449577200455246423637660600925437052855",
+      "dtstart": "2026-11-19T16:00:00.000+0200",
+      "dtend": "2026-11-19T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 468,
+        "bc": 350,
+        "sv": 60,
+        "bv": 1,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "214293640040015208751722643747098333238",
+      "dtstart": "2026-11-20T10:00:00.000+0200",
+      "dtend": "2026-11-20T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 461,
+        "bc": 350,
+        "sv": 79,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "814004175856440034339996931091055324788",
+      "dtstart": "2026-11-21T16:00:00.000+0200",
+      "dtend": "2026-11-21T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 478,
+        "bc": 350,
+        "sv": 98,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1184703276612243496199380896939789627191",
+      "dtstart": "2026-11-20T17:30:00.000+0200",
+      "dtend": "2026-11-20T18:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 395,
+        "bc": 350,
+        "sv": 23,
+        "bv": 6,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "817019443439043667797684272858625052834",
+      "dtstart": "2026-11-21T10:00:00.000+0200",
+      "dtend": "2026-11-21T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 438,
+        "bc": 350,
+        "sv": 90,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "994588413867480570222509587266538766630",
+      "dtstart": "2026-11-22T16:00:00.000+0200",
+      "dtend": "2026-11-22T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 102,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1319756008863345678977785590833305875611",
+      "dtstart": "2026-11-18T13:00:00.000+0200",
+      "dtend": "2026-11-18T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 476,
+        "bc": 350,
+        "sv": 87,
+        "bv": 8,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "381358158043216323842089593247690096177",
+      "dtstart": "2026-11-18T10:00:00.000+0200",
+      "dtend": "2026-11-18T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 94,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "347000676000300294823367118146840202536",
+      "dtstart": "2026-11-18T19:00:00.000+0200",
+      "dtend": "2026-11-18T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 469,
+        "bc": 350,
+        "sv": 57,
+        "bv": 0,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "683237256059455836807887587325264221372",
+      "dtstart": "2026-11-18T06:30:00.000+0200",
+      "dtend": "2026-11-18T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 87,
+        "bv": 7,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "703383634883588333486119810751886452861",
+      "dtstart": "2026-11-17T22:00:00.000+0200",
+      "dtend": "2026-11-17T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 206,
+        "bc": 150,
+        "sv": 39,
+        "bv": 4,
+        "mc": 15,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "656353642513077840689270141247454493020",
+      "dtstart": "2026-11-19T13:00:00.000+0200",
+      "dtend": "2026-11-19T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 94,
+        "bv": 9,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1281854348607094752655999235545273042639",
+      "dtstart": "2026-11-19T19:00:00.000+0200",
+      "dtend": "2026-11-19T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 448,
+        "bc": 350,
+        "sv": 47,
+        "bv": 1,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "688965946127263255766072363370554670517",
+      "dtstart": "2026-11-19T06:30:00.000+0200",
+      "dtend": "2026-11-19T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 79,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1080439953757265294354238386536383025752",
+      "dtstart": "2026-11-20T16:00:00.000+0200",
+      "dtend": "2026-11-20T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 422,
+        "bc": 350,
+        "sv": 36,
+        "bv": 4,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "983115733763605250835803857774084138079",
+      "dtstart": "2026-11-20T19:00:00.000+0200",
+      "dtend": "2026-11-20T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 385,
+        "bc": 10,
+        "sv": 0,
+        "bv": 0,
+        "mc": 1,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "727680215162032249136849103374561602322",
+      "dtstart": "2026-11-20T22:00:00.000+0200",
+      "dtend": "2026-11-20T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 480,
+        "bc": 350,
+        "sv": 100,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "208050417259949558988272026566675541811",
+      "dtstart": "2026-11-21T13:00:00.000+0200",
+      "dtend": "2026-11-21T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 479,
+        "bc": 350,
+        "sv": 100,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "611846547694224537245279371617413502057",
+      "dtstart": "2026-11-22T13:00:00.000+0200",
+      "dtend": "2026-11-22T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 485,
+        "bc": 350,
+        "sv": 103,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "224143586246878872595688348722187558872",
+      "dtstart": "2026-11-21T06:30:00.000+0200",
+      "dtend": "2026-11-21T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 98,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "803999038644676749990321857560023916935",
+      "dtstart": "2026-11-21T19:00:00.000+0200",
+      "dtend": "2026-11-21T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 101,
+        "bv": 12,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "519618654565875805499118872325425956133",
+      "dtstart": "2026-11-21T23:00:00.000+0200",
+      "dtend": "2026-11-22T00:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "93953408111035815865364907273479658492",
+      "dtstart": "2026-11-22T19:00:00.000+0200",
+      "dtend": "2026-11-22T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 484,
+        "bc": 350,
+        "sv": 98,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "690748994598552100545118733380919589195",
+      "dtstart": "2026-11-22T14:30:00.000+0200",
+      "dtend": "2026-11-22T15:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 103,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "330678991244928078364517054017451358789",
+      "dtstart": "2026-11-19T22:00:00.000+0200",
+      "dtend": "2026-11-19T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "723917083818227256518888966137812093080",
+      "dtstart": "2026-11-20T13:00:00.000+0200",
+      "dtend": "2026-11-20T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 472,
+        "bc": 350,
+        "sv": 86,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "521746290336275346777588357252313791030",
+      "dtstart": "2026-11-22T22:00:00.000+0200",
+      "dtend": "2026-11-22T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 103,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "606562445170844198843281048905316442276",
+      "dtstart": "2026-11-20T20:30:00.000+0200",
+      "dtend": "2026-11-20T21:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 440,
+        "bc": 350,
+        "sv": 64,
+        "bv": 9,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "688035196436847831207464343370198860787",
+      "dtstart": "2026-11-22T11:30:00.000+0200",
+      "dtend": "2026-11-22T12:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 101,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "526602360805889600806619759518010579808",
+      "dtstart": "2026-11-27T17:30:00.000+0200",
+      "dtend": "2026-11-27T18:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 440,
+        "bc": 350,
+        "sv": 56,
+        "bv": 8,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "466296450176845010590620829453884345538",
+      "dtstart": "2026-11-27T10:00:00.000+0200",
+      "dtend": "2026-11-27T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 478,
+        "bc": 350,
+        "sv": 95,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "789334925539909029871142808948926214796",
+      "dtstart": "2026-11-27T06:30:00.000+0200",
+      "dtend": "2026-11-27T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 82,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1134744353769394150136687958346442480623",
+      "dtstart": "2026-11-29T22:00:00.000+0200",
+      "dtend": "2026-11-29T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1289042470225751171434309914139549402373",
+      "dtstart": "2026-11-28T23:00:00.000+0200",
+      "dtend": "2026-11-29T00:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "345719386445653678869256853751194537050",
+      "dtstart": "2026-11-29T13:00:00.000+0200",
+      "dtend": "2026-11-29T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 487,
+        "bc": 350,
+        "sv": 102,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "340078570113565940670281014997429335689",
+      "dtstart": "2026-11-29T10:00:00.000+0200",
+      "dtend": "2026-11-29T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 489,
+        "bc": 350,
+        "sv": 105,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1151193083526828608344584644582053556855",
+      "dtstart": "2026-11-29T16:00:00.000+0200",
+      "dtend": "2026-11-29T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 486,
+        "bc": 350,
+        "sv": 103,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "1038978690272345620944244371642548150229",
+      "dtstart": "2026-11-29T19:00:00.000+0200",
+      "dtend": "2026-11-29T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 485,
+        "bc": 350,
+        "sv": 97,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "264293790123458143602278215798290565156",
+      "dtstart": "2026-11-25T19:00:00.000+0200",
+      "dtend": "2026-11-25T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 476,
+        "bc": 350,
+        "sv": 62,
+        "bv": 0,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "867583247514587297622045624994383966089",
+      "dtstart": "2026-11-25T10:00:00.000+0200",
+      "dtend": "2026-11-25T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 485,
+        "bc": 350,
+        "sv": 102,
+        "bv": 13,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "352997136713805818051229617584337432766",
+      "dtstart": "2026-11-25T13:00:00.000+0200",
+      "dtend": "2026-11-25T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 484,
+        "bc": 350,
+        "sv": 90,
+        "bv": 8,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "19411404611336059675964275601751665278",
+      "dtstart": "2026-11-25T16:00:00.000+0200",
+      "dtend": "2026-11-25T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 74,
+        "bv": 3,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "414654595465690793444849677720019770002",
+      "dtstart": "2026-11-23T22:00:00.000+0200",
+      "dtend": "2026-11-23T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 62,
+        "bc": 275,
+        "sv": 38,
+        "bv": 7,
+        "mc": 28,
+        "dc": 2
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "O"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "942928217460500935521528459262953311920",
+      "dtstart": "2026-11-24T13:00:00.000+0200",
+      "dtend": "2026-11-24T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 96,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "114053307405380400874223659486904098923",
+      "dtstart": "2026-11-24T16:00:00.000+0200",
+      "dtend": "2026-11-24T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 480,
+        "bc": 350,
+        "sv": 77,
+        "bv": 4,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "454174808176804266909207528835210843146",
+      "dtstart": "2026-11-24T19:00:00.000+0200",
+      "dtend": "2026-11-24T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 482,
+        "bc": 350,
+        "sv": 79,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "238307371531674290589822264524851172869",
+      "dtstart": "2026-11-26T06:30:00.000+0200",
+      "dtend": "2026-11-26T07:45:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 80,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "884050130863043539039904968688937343160",
+      "dtstart": "2026-11-26T22:00:00.000+0200",
+      "dtend": "2026-11-26T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "941475223939152560307783386629839794538",
+      "dtstart": "2026-11-26T16:00:00.000+0200",
+      "dtend": "2026-11-26T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 483,
+        "bc": 350,
+        "sv": 81,
+        "bv": 5,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "546634870576472423809253593953162479741",
+      "dtstart": "2026-11-26T13:00:00.000+0200",
+      "dtend": "2026-11-26T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 484,
+        "bc": 350,
+        "sv": 97,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "203542846951581944940070661943609561227",
+      "dtstart": "2026-11-26T19:00:00.000+0200",
+      "dtend": "2026-11-26T20:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 475,
+        "bc": 350,
+        "sv": 62,
+        "bv": 1,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1014095260432908001396187967880136662278",
+      "dtstart": "2026-11-26T10:00:00.000+0200",
+      "dtend": "2026-11-26T11:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 484,
+        "bc": 350,
+        "sv": 97,
+        "bv": 11,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "1228316650850717103027390150993522376677",
+      "dtstart": "2026-11-28T16:00:00.000+0200",
+      "dtend": "2026-11-28T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 488,
+        "bc": 350,
+        "sv": 104,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "LE"
+      }
+    },
+    {
+      "uid": "22572654530760976765275822466541875590",
+      "dtstart": "2026-11-27T22:00:00.000+0200",
+      "dtend": "2026-11-27T23:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 490,
+        "bc": 350,
+        "sv": 105,
+        "bv": 14,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "136324990625406253971197238202108253965",
+      "dtstart": "2026-11-27T16:00:00.000+0200",
+      "dtend": "2026-11-27T17:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 464,
+        "bc": 350,
+        "sv": 77,
+        "bv": 8,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    },
+    {
+      "uid": "317129558837196186809304395589737311436",
+      "dtstart": "2026-11-27T13:00:00.000+0200",
+      "dtend": "2026-11-27T14:15:00.000+0200",
+      "status": "CONFIRMED",
+      "capacities": {
+        "pcs": 469,
+        "bc": 350,
+        "sv": 88,
+        "bv": 10,
+        "mc": 35,
+        "dc": 0
+      },
+      "pricelist": {
+        "code": "HL*1.5"
+      },
+      "transportationType": {
+        "code": "R"
+      },
+      "ship": {
+        "code": "TI"
+      }
+    }
+  ]
+}

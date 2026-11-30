@@ -1,0 +1,125 @@
+{
+  "totalCount": 4,
+  "items": [
+    {
+      "code": "VK",
+      "name": "Virtsu-Kuivastu",
+      "names": {
+        "en": "Virtsu-Kuivastu",
+        "et": "Virtsu-Kuivastu",
+        "default": "Virtsu-Kuivastu"
+      },
+      "fromPort": {
+        "code": "V",
+        "name": "Virtsu",
+        "names": {
+          "en": "Virtsu",
+          "et": "Virtsu",
+          "default": "Virtsu"
+        }
+      },
+      "toPort": {
+        "code": "K",
+        "name": "Kuivastu",
+        "names": {
+          "en": "Kuivastu",
+          "et": "Kuivastu",
+          "default": "Kuivastu"
+        }
+      },
+      "reverseDirection": {
+        "code": "KV"
+      }
+    },
+    {
+      "code": "KV",
+      "name": "Kuivastu-Virtsu",
+      "names": {
+        "en": "Kuivastu-Virtsu",
+        "et": "Kuivastu-Virtsu",
+        "default": "Kuivastu-Virtsu"
+      },
+      "fromPort": {
+        "code": "K",
+        "name": "Kuivastu",
+        "names": {
+          "en": "Kuivastu",
+          "et": "Kuivastu",
+          "default": "Kuivastu"
+        }
+      },
+      "toPort": {
+        "code": "V",
+        "name": "Virtsu",
+        "names": {
+          "en": "Virtsu",
+          "et": "Virtsu",
+          "default": "Virtsu"
+        }
+      },
+      "reverseDirection": {
+        "code": "VK"
+      }
+    },
+    {
+      "code": "RH",
+      "name": "Rohuküla-Heltermaa",
+      "names": {
+        "en": "Rohuküla-Heltermaa",
+        "et": "Rohuküla-Heltermaa",
+        "default": "Rohuküla-Heltermaa"
+      },
+      "fromPort": {
+        "code": "R",
+        "name": "Rohuküla",
+        "names": {
+          "en": "Rohuküla",
+          "et": "Rohuküla",
+          "default": "Rohuküla"
+        }
+      },
+      "toPort": {
+        "code": "H",
+        "name": "Heltermaa",
+        "names": {
+          "en": "Heltermaa",
+          "et": "Heltermaa",
+          "default": "Heltermaa"
+        }
+      },
+      "reverseDirection": {
+        "code": "HR"
+      }
+    },
+    {
+      "code": "HR",
+      "name": "Heltermaa-Rohuküla",
+      "names": {
+        "en": "Heltermaa-Rohuküla",
+        "et": "Heltermaa-Rohuküla",
+        "default": "Heltermaa-Rohuküla"
+      },
+      "fromPort": {
+        "code": "H",
+        "name": "Heltermaa",
+        "names": {
+          "en": "Heltermaa",
+          "et": "Heltermaa",
+          "default": "Heltermaa"
+        }
+      },
+      "toPort": {
+        "code": "R",
+        "name": "Rohuküla",
+        "names": {
+          "en": "Rohuküla",
+          "et": "Rohuküla",
+          "default": "Rohuküla"
+        }
+      },
+      "reverseDirection": {
+        "code": "RH"
+      }
+    }
+  ]
+}

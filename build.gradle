@@ -1,0 +1,142 @@
+plugins {
+  id 'java'
+  id 'io.quarkus'
+}
+
+repositories {
+  mavenCentral()
+  mavenLocal()
+}
+
+dependencies {
+  implementation enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
+  compileOnly 'org.projectlombok:lombok:1.18.48'
+  annotationProcessor 'org.projectlombok:lombok:1.18.48'
+  testCompileOnly 'org.projectlombok:lombok:1.18.48'
+  testAnnotationProcessor 'org.projectlombok:lombok:1.18.48'
+  implementation 'io.quarkus:quarkus-rest'
+  implementation 'io.quarkus:quarkus-rest-client-jackson'
+  implementation 'io.quarkus:quarkus-rest-jackson'
+  implementation 'io.quarkus:quarkus-rest-client'
+  implementation 'io.quarkus:quarkus-arc'
+  implementation 'io.quarkus:quarkus-cache'
+  implementation 'io.quarkus:quarkus-scheduler'
+  // JSON log formatting; used by the socket handler that ships logs to Logstash (quarkus.log.socket.*)
+  implementation 'io.quarkus:quarkus-logging-json'
+  // OpenAPI document at /q/openapi and Swagger UI at /q/swagger-ui
+  implementation 'io.quarkus:quarkus-smallrye-openapi'
+  // MinIO, one of the places file-storage can keep its copies (file-storage.type=minio)
+  implementation 'io.minio:minio:9.0.4'
+  // File handling for LocalFileStorage and GtfsArchive (version from the Quarkus BOM)
+  implementation 'commons-io:commons-io'
+  testImplementation 'io.quarkus:quarkus-junit'
+  testImplementation 'io.rest-assured:rest-assured'
+  // A real MinIO-compatible server (pgsty/silo) for MinioFileStorageTest; its tests are skipped
+  // where Docker is not running
+  testImplementation 'org.testcontainers:testcontainers'
+  // GTFS Schedule entities, plus the reader and writer for them: the whole archive format
+  implementation("org.onebusaway:onebusaway-gtfs:15.0.0")
+  // The canonical MobilityData validators, used only to judge the archive we produce in tests
+  testImplementation("org.mobilitydata.gtfs-validator:gtfs-validator-main:8.0.1")
+  // main declares these two at runtime scope, so the entity and type classes we compile against
+  // are not on the compile classpath unless we ask for them directly
+  testImplementation("org.mobilitydata.gtfs-validator:gtfs-validator-core:8.0.1")
+  testImplementation("org.mobilitydata.gtfs-validator:gtfs-validator-model:8.0.1")
+  // Held at 4.8.x: gtfs-validator 8.0.1 calls ScanResult.getSubclasses(Class), which classgraph 6 removed
+  testImplementation("io.github.classgraph:classgraph:4.8.200")
+  // Keeps the package layering (api.vN → businesslogic.vN → datasource.vN ← datasource.vN.<name>; gtfs below)
+  // enforced by the build: see ArchitectureTest
+  testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1")
+}
+group = 'ee.praamid.gtfs'
+version = '1.0-SNAPSHOT'
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_25
+  targetCompatibility = JavaVersion.VERSION_25
+}
+
+compileJava {
+  options.encoding = 'UTF-8'
+  options.compilerArgs << '-parameters'
+}
+
+compileTestJava {
+  options.encoding = 'UTF-8'
+}
+
+// The tests of the packaged application (src/integrationTest) run against the native executable
+// too, with ./gradlew testNative
+sourceSets {
+  'native-test' {
+    java.srcDir 'src/integrationTest/java'
+  }
+}
+
+// Native executable: a native executable allows reflection only on what is registered for it, and
+// neither OneBusAway GTFS nor the MinIO client ships a registration of its own. Registrations are
+// generated here, from the libraries on the runtime classpath themselves, so they follow upgrades
+// without a list kept by hand. GraalVM picks them up from META-INF/native-image on the classpath;
+// a JVM build ignores them.
+//  - OneBusAway reads and writes its entities through reflection (fields found by name, entities
+//    and field mappings created from their classes); the MinIO client creates its request objects
+//    by reflection, and the XML library it parses responses with (simple-xml) maps them onto
+//    classes, and builds its own parts, by reflection. Every class in the jars of these groups is
+//    registered.
+//  - OneBusAway's CSV layer converts values with commons-beanutils2, which on first use creates an
+//    empty array of every type it has a converter for (java.awt.Color[], java.util.UUID[], ...):
+//    the array types a new ConvertUtilsBean registers are read from one and registered.
+def reflectiveGroups = ['org.onebusaway', 'io.minio', 'com.carrotsearch.thirdparty']
+def nativeImageMetadataDir = layout.buildDirectory.dir('generated/native-image-metadata')
+def runtimeJars = configurations.runtimeClasspath
+def reflectiveJars = configurations.runtimeClasspath.incoming.artifactView {
+  componentFilter { it instanceof ModuleComponentIdentifier && it.group in reflectiveGroups }
+}.files
+
+def generateNativeImageMetadata = tasks.register('generateNativeImageMetadata') {
+  description = 'Registers for reflection in a native executable what OneBusAway and MinIO need.'
+  inputs.files(runtimeJars)
+  outputs.dir(nativeImageMetadataDir)
+  doLast {
+    nativeImageMetadataDir.get().asFile.deleteDir()
+    def write = { String artifact, List<Map> reflection ->
+      def file = nativeImageMetadataDir.get()
+          .file("META-INF/native-image/praam-gtfs/${artifact}/reachability-metadata.json").asFile
+      file.parentFile.mkdirs()
+      file.text = groovy.json.JsonOutput.prettyPrint(
+          groovy.json.JsonOutput.toJson([reflection: reflection]))
+    }
+
+    reflectiveJars.each { jar ->
+      def classes = new TreeSet<String>()
+      new java.util.zip.ZipFile(jar).withCloseable { zip ->
+        zip.entries().each { entry ->
+          if (entry.name.endsWith('.class') && !entry.name.startsWith('META-INF/')
+              && !entry.name.endsWith('module-info.class')) {
+            classes << entry.name.replace('/', '.').replace('.class', '')
+          }
+        }
+      }
+      write(jar.name.replace('.jar', ''), classes.collect {
+        [type: it, allDeclaredConstructors: true, allDeclaredMethods: true, allDeclaredFields: true]
+      })
+    }
+
+    def arrays = new TreeSet<String>()
+    new URLClassLoader(runtimeJars.files.collect { it.toURI().toURL() } as URL[],
+        ClassLoader.platformClassLoader).withCloseable { loader ->
+      def convertUtils = loader.loadClass('org.apache.commons.beanutils2.ConvertUtilsBean')
+      def converters = convertUtils.getDeclaredField('converters')
+      converters.accessible = true
+      converters.get(convertUtils.getDeclaredConstructor().newInstance()).keySet()
+          .findAll { it.isArray() }
+          .each { arrays << it.componentType.name + '[]' }
+    }
+    if (arrays.isEmpty()) {
+      throw new GradleException('Found no array converters in commons-beanutils2: has it changed?')
+    }
+    write('commons-beanutils2', arrays.collect { [type: it] })
+  }
+}
+
+sourceSets.main.resources.srcDir(generateNativeImageMetadata)

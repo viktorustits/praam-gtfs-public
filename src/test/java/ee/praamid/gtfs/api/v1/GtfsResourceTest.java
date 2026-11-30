@@ -7,15 +7,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ee.praamid.gtfs.storage.FileStorageConfig;
 import ee.praamid.gtfs.datasource.v1.praamid.MockPraamidApi;
+import io.quarkus.test.common.ResourceArg;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.response.Response;
 import jakarta.inject.Inject;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,9 +33,13 @@ import org.junit.jupiter.api.Test;
  * <p>Only what the resource itself is responsible for is checked: that the request succeeds, the
  * response is a downloadable zip, and the archive holds the feed's files. What the files say is
  * the business of the service and converter tests.
+ *
+ * <p>The feed is today's, so the mock moves its recording to start today: the archive has sailings
+ * whenever the test runs.
  */
 @QuarkusTest
-@WithTestResource(MockPraamidApi.class)
+@WithTestResource(value = MockPraamidApi.class,
+    initArgs = @ResourceArg(name = MockPraamidApi.STARTING_TODAY, value = "true"))
 class GtfsResourceTest {
 
   private static final List<String> FEED_FILES = List.of("agency.txt", "stops.txt",
@@ -67,15 +74,30 @@ class GtfsResourceTest {
     }
   }
 
-  /** A copy of every archive served is kept in the configured directory, byte for byte. */
+  /**
+   * A copy of every archive served is kept in the configured directory, byte for byte. Only copies
+   * written by this run count: the directory outlives it, and holds the same archive from an
+   * earlier run the same day.
+   */
   @Test
   void savesTheServedArchiveToDisk() throws IOException {
     byte[] served = get().asByteArray();
+    Instant runStarted = Instant.ofEpochMilli(ManagementFactory.getRuntimeMXBean().getStartTime());
 
     try (var files = Files.list(storageConfig.local().directory().orElseThrow())) {
-      List<Path> zips = files.filter(f -> f.getFileName().toString().endsWith(".zip")).toList();
+      List<Path> zips = files.filter(f -> f.getFileName().toString().endsWith(".zip"))
+          .filter(f -> !modified(f).isBefore(runStarted))
+          .toList();
       assertTrue(zips.stream().anyMatch(zip -> java.util.Arrays.equals(served, readAll(zip))),
-          "no saved archive matches the one served, directory held " + zips);
+          "no archive saved by this run matches the one served, it saved " + zips);
+    }
+  }
+
+  private static Instant modified(Path file) {
+    try {
+      return Files.getLastModifiedTime(file).toInstant();
+    } catch (IOException e) {
+      throw new AssertionError("could not read the time of " + file, e);
     }
   }
 

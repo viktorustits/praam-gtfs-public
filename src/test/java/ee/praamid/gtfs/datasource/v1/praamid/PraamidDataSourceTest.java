@@ -7,9 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ee.praamid.gtfs.logging.ApplicationException;
 import ee.praamid.gtfs.logging.ApplicationError;
+import ee.praamid.gtfs.datasource.v1.praamid.client.PraamidClientConfig;
 import ee.praamid.gtfs.datasource.v1.praamid.dto.Direction;
 import ee.praamid.gtfs.datasource.v1.praamid.dto.Event;
 import ee.praamid.gtfs.datasource.v1.praamid.dto.Port;
+import io.quarkus.cache.Cache;
+import io.quarkus.cache.CacheName;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
@@ -32,6 +35,42 @@ class PraamidDataSourceTest {
 
   @Inject
   PraamidDataSource source;
+  @Inject
+  @CacheName(PraamidClientConfig.PREFIX + "-events")
+  Cache eventsCache;
+  @Inject
+  @CacheName(PraamidClientConfig.PREFIX + "-directions")
+  Cache directionsCache;
+
+  /**
+   * The sailings of every time of every day of the dates asked for: what the feed publishes is
+   * decided by the query sent, not by whatever the API does with a parameter left out.
+   */
+  @Test
+  void asksForTheSailingsOfEveryTimeAndWeekday() {
+    eventsCache.invalidateAll().await().indefinitely();
+    MockPraamidApi.clearEventQueries();
+    LocalDate day = LocalDate.of(2026, 11, 13);
+
+    source.getEvents(direction("HR"), day, day);
+
+    assertEquals(List.of(Map.of("direction", "HR",
+            "departure-date-from", "2026-11-13", "departure-date-to", "2026-11-13",
+            "time-from", "0", "time-to", "2400",
+            "weekdays", "1,2,3,4,5,6,7")),
+        MockPraamidApi.eventQueries());
+  }
+
+  /**
+   * praamid.ee answers with about 10 KB of headers, more than the client's default limit of 8 KB:
+   * without {@code ClientBuilderListener} raising it, every call fails.
+   */
+  @Test
+  void readsAnAnswerWithMoreHeadersThanTheClientAcceptsByDefault() {
+    directionsCache.invalidateAll().await().indefinitely();
+
+    assertEquals(4, source.getDirections().size());
+  }
 
   /**
    * The dates asked for reach the API: the mock answers only the recorded sailings departing in
@@ -39,7 +78,7 @@ class PraamidDataSourceTest {
    */
   @Test
   void readsOnlyTheEventsOfTheDatesAskedFor() {
-    List<Event> events = source.getConfirmedEvents(direction("HR"),
+    List<Event> events = source.getEvents(direction("HR"),
         LocalDate.of(2026, 11, 13), LocalDate.of(2026, 11, 15));
 
     assertEquals(21, events.size());
@@ -57,7 +96,7 @@ class PraamidDataSourceTest {
   /** The direction is sent as a query parameter: the mock answers with that direction's events. */
   @Test
   void readsTheEventsOfTheDirectionAskedFor() {
-    List<Event> events = source.getConfirmedEvents(direction("HR"), FROM, TO);
+    List<Event> events = source.getEvents(direction("HR"), FROM, TO);
 
     assertEquals(100, events.size());
     assertEquals("1011961842687330107644655157666328720739", events.get(0).getUid(),
@@ -68,14 +107,14 @@ class PraamidDataSourceTest {
   @Test
   void reportsAnErrorAnswerAsUnavailable() {
     ApplicationException failure = assertThrows(ApplicationException.class,
-        () -> source.getConfirmedEvents(direction("UNKNOWN"), FROM, TO));
+        () -> source.getEvents(direction("UNKNOWN"), FROM, TO));
 
     assertEquals(ApplicationError.DATA_SOURCE_UNAVAILABLE, failure.getError());
   }
 
   @Test
   void readsAnAnswerWithNoListAsEmpty() {
-    assertEquals(List.of(), source.getConfirmedEvents(direction("EMPTY"), FROM, TO));
+    assertEquals(List.of(), source.getEvents(direction("EMPTY"), FROM, TO));
   }
 
   @Test

@@ -134,7 +134,7 @@ class PraamidDataSourceLoadTest {
   void asksForADirectionInPiecesOfItsDaysPerRequest() {
     FakeClient client = new FakeClient();
 
-    source(client).getConfirmedEvents(VIRTSU_KUIVASTU, nov(1), nov(10));
+    source(client).getEvents(VIRTSU_KUIVASTU, nov(1), nov(10));
 
     assertEquals(List.of(range(1, 4), range(5, 8), range(9, 10)), requestedRanges(client));
   }
@@ -145,7 +145,7 @@ class PraamidDataSourceLoadTest {
     client.events.put("VK", List.of(sailing("VK-1", 1, 8), sailing("VK-5", 5, 8),
         sailing("VK-9", 9, 8)));
 
-    List<Event> events = source(client).getConfirmedEvents(VIRTSU_KUIVASTU, nov(1), nov(10));
+    List<Event> events = source(client).getEvents(VIRTSU_KUIVASTU, nov(1), nov(10));
 
     assertEquals(List.of("VK-1", "VK-5", "VK-9"), uids(events));
   }
@@ -158,7 +158,7 @@ class PraamidDataSourceLoadTest {
   void halvesARangeWhoseAnswerIsCutOffUntilEveryAnswerIsWhole() {
     FakeClient client = twoSailingsADayOverFourDays(3);
 
-    List<Event> events = source(client).getConfirmedEvents(ROHUKULA_HELTERMAA, nov(1), nov(4));
+    List<Event> events = source(client).getEvents(ROHUKULA_HELTERMAA, nov(1), nov(4));
 
     assertEquals(List.of("RH-1-08", "RH-1-16", "RH-2-08", "RH-2-16", "RH-3-08", "RH-3-16",
         "RH-4-08", "RH-4-16"), uids(events));
@@ -172,7 +172,7 @@ class PraamidDataSourceLoadTest {
     FakeClient client = twoSailingsADayOverFourDays(3);
 
     List<LogRecord> warnings = warningsWhile(
-        () -> source(client).getConfirmedEvents(ROHUKULA_HELTERMAA, nov(1), nov(4)));
+        () -> source(client).getEvents(ROHUKULA_HELTERMAA, nov(1), nov(4)));
 
     assertEquals(List.of(
             "Direction RH has 8 events from 2026-11-01 to 2026-11-04 but the API answered only 3,"
@@ -189,7 +189,7 @@ class PraamidDataSourceLoadTest {
     FakeClient client = twoSailingsADayOverFourDays(MockPraamidApi.PAGE_LIMIT);
 
     List<LogRecord> warnings = warningsWhile(
-        () -> source(client).getConfirmedEvents(ROHUKULA_HELTERMAA, nov(1), nov(4)));
+        () -> source(client).getEvents(ROHUKULA_HELTERMAA, nov(1), nov(4)));
 
     assertEquals(List.of(), warnings);
     assertEquals(List.of(range(1, 4)), requestedRanges(client));
@@ -201,7 +201,7 @@ class PraamidDataSourceLoadTest {
     FakeClient client = twoSailingsADayOverFourDays(1);
 
     ApplicationException failure = assertThrows(ApplicationException.class,
-        () -> source(client).getConfirmedEvents(ROHUKULA_HELTERMAA, nov(1), nov(4)));
+        () -> source(client).getEvents(ROHUKULA_HELTERMAA, nov(1), nov(4)));
 
     assertEquals(ApplicationError.PRAAMID_EVENTS_TRUNCATED, failure.getError());
     assertTrue(failure.getMessage().contains("Direction RH has 2 events on 2026-11-01"),

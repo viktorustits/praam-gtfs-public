@@ -10,7 +10,7 @@ import lombok.ToString;
 
 /**
  * The query of an events request: which direction's sailings, between which departure dates and
- * times, of which status and on which weekdays.
+ * times and on which weekdays.
  *
  * <p>Equal queries are equal objects, so that the client's cache can tell a repeated request.
  */
@@ -40,10 +40,6 @@ public class EventQueryParams {
   /** The latest departure time of day as {@code HHmm}; by default the end of the day. */
   @QueryParam("time-to")
   private Integer timeTo = 2400;
-
-  /** The event status to include; by default only sailings the operator has committed to. */
-  @QueryParam("status")
-  private String status = "CONFIRMED";
 
   /**
    * The ISO weekdays to include, comma separated; by default every one, so that the date range

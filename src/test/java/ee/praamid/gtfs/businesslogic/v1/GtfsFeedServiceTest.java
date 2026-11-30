@@ -63,7 +63,7 @@ class GtfsFeedServiceTest {
   void startsTheCurrentFeedOnTodayOnTheAgencysClock() {
     FakeDataSource source = new FakeDataSource();
 
-    service(source, 2).buildCurrentFeed();
+    service(source, 2).currentArchive();
 
     assertEquals(List.of(List.of(DAY, DAY.plusDays(2))), source.loads);
   }
@@ -93,7 +93,7 @@ class GtfsFeedServiceTest {
     down.failure = outage;
 
     ApiException failure =
-        assertThrows(ApiException.class, () -> service(down, 0).buildCurrentFeed());
+        assertThrows(ApiException.class, () -> service(down, 0).currentArchive());
 
     assertEquals(ApiError.FEED_SOURCE_UNAVAILABLE, failure.getError());
     assertSame(outage, failure.getCause());
@@ -101,12 +101,12 @@ class GtfsFeedServiceTest {
 
   /** The source failing to convert what it fetched is as unpublishable as the source being down. */
   @Test
-  void reportsUnpublishableSourceDataAsAnUnavailableFeed() {
+  void reportsUnpublishableSourceDataAsInvalidSourceData() {
     FakeDataSource broken = new FakeDataSource();
     broken.failure = ApplicationError.PRAAMID_EVENT_TIME_MISSING.withArgs("RH-1", "dtstart");
 
     ApiException failure =
-        assertThrows(ApiException.class, () -> service(broken, 0).buildCurrentFeed());
+        assertThrows(ApiException.class, () -> service(broken, 0).currentArchive());
 
     assertEquals(ApiError.FEED_SOURCE_DATA_INVALID, failure.getError());
     assertSame(broken.failure, failure.getCause());
@@ -114,12 +114,12 @@ class GtfsFeedServiceTest {
 
   /** A library the source converts with may refuse the data too, with an exception of its own. */
   @Test
-  void reportsDataALibraryRefusesAsAnUnavailableFeed() {
+  void reportsDataALibraryRefusesAsInvalidSourceData() {
     FakeDataSource broken = new FakeDataSource();
     broken.failure = new IllegalArgumentException("a sailing with no times");
 
     ApiException failure =
-        assertThrows(ApiException.class, () -> service(broken, 0).buildCurrentFeed());
+        assertThrows(ApiException.class, () -> service(broken, 0).currentArchive());
 
     assertEquals(ApiError.FEED_SOURCE_DATA_INVALID, failure.getError());
   }

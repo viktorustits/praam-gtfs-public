@@ -50,8 +50,6 @@ public class GtfsFeedService {
    * named after the window it covers, so that a response can be traced later; it is never served
    * from there. An archive the same as the last one saved is not saved again. A feed that cannot
    * be built is neither saved nor cached.
-   *
-   * @see #buildCurrentFeed()
    */
   public byte[] currentArchive() {
     LocalDate today = today();
@@ -73,23 +71,15 @@ public class GtfsFeedService {
     return archive;
   }
 
-
-  /**
-   * The feed for today and the {@code feed.days} days after it, both ends inclusive.
-   *
-   * <p>Today is today on the source's clock, not on whatever machine happens to build the feed:
-   * the timetable is published against that clock, so the window has to start from it too.
-   */
-  public GtfsDao buildCurrentFeed() {
-    LocalDate today = today();
-    return buildFeed(today, today.plusDays(config.days()));
-  }
-
   /** The name the archive of {@code dateFrom} to {@code dateTo} is saved under, before its timestamp. */
   static String archiveName(LocalDate dateFrom, LocalDate dateTo) {
     return "gtfs_" + dateFrom + "_" + dateTo + ".zip";
   }
 
+  /**
+   * Today on the source's clock, not on whatever machine happens to build the feed: the timetable
+   * is published against that clock, so the window has to start from it too.
+   */
   private LocalDate today() {
     return LocalDate.now(clock.withZone(source.getTimezone()));
   }

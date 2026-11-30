@@ -18,7 +18,7 @@ public interface PraamidOnlineClient {
    *
    * <p>The events come back without their direction set, since it is the one asked for.
    *
-   * @param params the direction, date and time range, status and weekdays to ask for
+   * @param params the direction, date and time range and weekdays to ask for
    * @return the direction's events in that range
    */
   @GET

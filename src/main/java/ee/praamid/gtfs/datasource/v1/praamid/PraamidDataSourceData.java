@@ -16,7 +16,7 @@ import java.util.Objects;
  * @param dateFrom          the first departure date loaded
  * @param dateTo            the last departure date loaded, not before {@code dateFrom}
  * @param eventsByDirection every direction the operator runs, in the order the API lists them,
- *                          with its confirmed sailings of the range; each direction names both of
+ *                          with its sailings of the range; each direction names both of
  *                          its ports
  */
 public record PraamidDataSourceData(LocalDate dateFrom, LocalDate dateTo,

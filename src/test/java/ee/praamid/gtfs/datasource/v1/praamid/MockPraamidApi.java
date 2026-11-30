@@ -15,10 +15,12 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
+import java.time.temporal.ChronoUnit;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.UnaryOperator;
 import java.util.stream.StreamSupport;
 import tools.jackson.databind.JsonNode;
@@ -40,9 +42,18 @@ import tools.jackson.databind.node.ObjectNode;
  *       {@code XX-events.json} that depart between {@code departure-date-from} and
  *       {@code departure-date-to} (both inclusive, on the agency's clock), as the API does: its
  *       {@code totalCount} is how many of the recorded events match, and at most
- *       {@value #PAGE_LIMIT} of them are answered. The other query parameters are not applied, and
- *       without both dates the file is answered as recorded.</li>
+ *       {@value #PAGE_LIMIT} of them are answered. The other query parameters are not applied, but
+ *       every events query is recorded, for {@link #eventQueries()}; without both dates the file is
+ *       answered as recorded.</li>
  * </ul>
+ *
+ * <p>Every answer carries the content security policy three times over, about 10 KB of headers,
+ * as praamid.ee's do: more than the REST client accepts by default.
+ *
+ * <p>The recorded events depart from {@value #RECORDED_FROM_TEXT} on. A test of the current feed,
+ * whose window starts today, passes the init arg {@value #STARTING_TODAY}: every event is then
+ * moved by whole days so that the recording starts today, and the feed has sailings whenever the
+ * test runs.
  *
  * <p>Use with {@code @WithTestResource(MockPraamidApi.class)} on a {@code @QuarkusTest}.
  */
@@ -50,6 +61,16 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
 
   /** The most events the API answers for one request, however many match. */
   static final int PAGE_LIMIT = 100;
+
+  /** Init arg: {@code true} moves the recorded events so that they start today. */
+  public static final String STARTING_TODAY = "starting-today";
+
+  private static final String RECORDED_FROM_TEXT = "2026-11-12";
+  /** The first departure date among the recorded events. */
+  public static final LocalDate RECORDED_FROM = LocalDate.parse(RECORDED_FROM_TEXT);
+
+  /** One copy of the policy praamid.ee sends, about 3.3 KB; it sends three. */
+  private static final String SECURITY_POLICY = "default-src 'self'; ".repeat(165);
 
   private static final String MOCK_DATA = "/praamid-mock/";
   private static final ObjectMapper JSON = new JsonMapper();
@@ -60,7 +81,28 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
   private static final String CONFIGURATION_URL =
       "praamid-client.base-url";
 
+  /** The query of every events request, in the order received. */
+  private static final List<Map<String, String>> EVENT_QUERIES = new CopyOnWriteArrayList<>();
+
   private HttpServer server;
+  /** How many days every recorded event is moved by; none unless {@value #STARTING_TODAY}. */
+  private long shiftDays;
+
+  /** The query parameters of every events request received since {@link #clearEventQueries()}. */
+  public static List<Map<String, String>> eventQueries() {
+    return List.copyOf(EVENT_QUERIES);
+  }
+
+  public static void clearEventQueries() {
+    EVENT_QUERIES.clear();
+  }
+
+  @Override
+  public void init(Map<String, String> initArgs) {
+    if (Boolean.parseBoolean(initArgs.get(STARTING_TODAY))) {
+      shiftDays = ChronoUnit.DAYS.between(RECORDED_FROM, LocalDate.now(PraamidAgency.TIMEZONE));
+    }
+  }
 
   @Override
   public Map<String, String> start() {
@@ -71,10 +113,14 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
     }
     server.createContext("/online/directions",
         exchange -> respond(exchange, "directions.json", UnaryOperator.identity()));
-    server.createContext("/online/events", exchange -> respond(exchange,
-        queryParam(exchange, "direction").map(code -> code + "-events.json").orElse(null),
-        body -> eventsDeparting(body, queryDate(exchange, "departure-date-from"),
-            queryDate(exchange, "departure-date-to"))));
+    server.createContext("/online/events", exchange -> {
+      Map<String, String> query = queryParams(exchange);
+      EVENT_QUERIES.add(query);
+      respond(exchange,
+          Optional.ofNullable(query.get("direction")).map(code -> code + "-events.json").orElse(null),
+          body -> eventsDeparting(shifted(body, shiftDays), date(query, "departure-date-from"),
+              date(query, "departure-date-to")));
+    });
     server.start();
     return Map.of(CLIENT_URL, "http://localhost:" + server.getAddress().getPort() + "/online",
         CONFIGURATION_URL, "http://localhost:" + server.getAddress().getPort() + "/online");
@@ -90,6 +136,9 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
   private static void respond(HttpExchange exchange, String file, UnaryOperator<JsonNode> answer)
       throws IOException {
     try (exchange) {
+      exchange.getResponseHeaders().set("Content-Security-Policy", SECURITY_POLICY);
+      exchange.getResponseHeaders().set("X-Content-Security-Policy", SECURITY_POLICY);
+      exchange.getResponseHeaders().set("X-WebKit-CSP", SECURITY_POLICY);
       InputStream recorded = file == null || !"GET".equals(exchange.getRequestMethod())
           ? null
           : MockPraamidApi.class.getResourceAsStream(MOCK_DATA + file);
@@ -107,6 +156,28 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
         JSON.writeValue(out, body);
       }
     }
+  }
+
+  /**
+   * The recorded answer with every event moved by {@code days} on the agency's clock, so a
+   * sailing keeps its local time of day. Without items, or with nothing to move, as recorded.
+   */
+  private static JsonNode shifted(JsonNode recorded, long days) {
+    if (days == 0 || !(recorded.get("items") instanceof ArrayNode)) {
+      return recorded;
+    }
+    JsonNode copy = recorded.deepCopy();
+    for (JsonNode event : copy.get("items")) {
+      for (String field : List.of("dtstart", "dtend")) {
+        if (event.hasNonNull(field) && event instanceof ObjectNode moved) {
+          moved.put(field, OffsetDateTime.parse(event.get(field).asString(), DTSTART)
+              .atZoneSameInstant(PraamidAgency.TIMEZONE)
+              .plusDays(days)
+              .format(DTSTART));
+        }
+      }
+    }
+    return copy;
   }
 
   /**
@@ -136,20 +207,24 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
         .toLocalDate();
   }
 
-  private static LocalDate queryDate(HttpExchange exchange, String name) {
-    return queryParam(exchange, name).map(LocalDate::parse).orElse(null);
+  private static LocalDate date(Map<String, String> query, String name) {
+    return Optional.ofNullable(query.get(name)).map(LocalDate::parse).orElse(null);
   }
 
-  private static Optional<String> queryParam(HttpExchange exchange, String name) {
+  /** The request's query parameters, decoded, in the order sent; the first of a repeated one. */
+  private static Map<String, String> queryParams(HttpExchange exchange) {
+    Map<String, String> params = new LinkedHashMap<>();
     String query = exchange.getRequestURI().getRawQuery();
     if (query == null) {
-      return Optional.empty();
+      return params;
     }
-    return Arrays.stream(query.split("&"))
-        .map(pair -> pair.split("=", 2))
-        .filter(pair -> pair.length == 2
-            && URLDecoder.decode(pair[0], StandardCharsets.UTF_8).equals(name))
-        .map(pair -> URLDecoder.decode(pair[1], StandardCharsets.UTF_8))
-        .findFirst();
+    for (String pair : query.split("&")) {
+      String[] nameAndValue = pair.split("=", 2);
+      if (nameAndValue.length == 2) {
+        params.putIfAbsent(URLDecoder.decode(nameAndValue[0], StandardCharsets.UTF_8),
+            URLDecoder.decode(nameAndValue[1], StandardCharsets.UTF_8));
+      }
+    }
+    return params;
   }
 }

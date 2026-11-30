@@ -71,7 +71,7 @@ public class PraamidDataSource implements DataSource {
   PraamidDataSourceData fetch(LocalDate dateFrom, LocalDate dateTo) {
     Map<Direction, List<Event>> eventsByDirection = new LinkedHashMap<>();
     for (Direction direction : getDirections()) {
-      eventsByDirection.put(direction, getConfirmedEvents(direction, dateFrom, dateTo));
+      eventsByDirection.put(direction, getEvents(direction, dateFrom, dateTo));
     }
     return new PraamidDataSourceData(dateFrom, dateTo, eventsByDirection);
   }
@@ -91,7 +91,7 @@ public class PraamidDataSource implements DataSource {
   }
 
   /**
-   * The confirmed sailings of one direction departing between two dates, both inclusive.
+   * The sailings of one direction departing between two dates, both inclusive.
    *
    * <p>The API answers at most {@value EventQueryRangeUtil#API_PAGE_LIMIT} events per request and
    * cannot be paged, so the range is asked for in the pieces {@link EventQueryRangeUtil} cuts it
@@ -102,20 +102,20 @@ public class PraamidDataSource implements DataSource {
    * @throws ApplicationException {@link ApplicationError#PRAAMID_EVENTS_TRUNCATED} if a single day
    *                               has more events than the API answers at once
    */
-  List<Event> getConfirmedEvents(Direction direction, LocalDate dateFrom, LocalDate dateTo) {
+  List<Event> getEvents(Direction direction, LocalDate dateFrom, LocalDate dateTo) {
     List<Event> events = new ArrayList<>();
     for (DateRange range : EventQueryRangeUtil.split(direction.getCode(), dateFrom, dateTo)) {
-      events.addAll(getConfirmedEvents(direction, range));
+      events.addAll(getEvents(direction, range));
     }
     return events;
   }
 
   /**
-   * The confirmed sailings of one direction in one range. An answer short of its
+   * The sailings of one direction in one range. An answer short of its
    * {@code totalCount} is thrown away and each half of the range asked for instead, until every
    * answer is whole.
    */
-  private List<Event> getConfirmedEvents(Direction direction, DateRange range) {
+  private List<Event> getEvents(Direction direction, DateRange range) {
     EventQueryParams params = new EventQueryParams();
     params.setDirection(direction.getCode());
     params.setDateFrom(range.dateFrom());
@@ -132,7 +132,7 @@ public class PraamidDataSource implements DataSource {
         response.getTotalCount(), range.dateFrom(), range.dateTo(), itemsOf(response).size());
     List<Event> events = new ArrayList<>();
     for (DateRange half : EventQueryRangeUtil.halve(range)) {
-      events.addAll(getConfirmedEvents(direction, half));
+      events.addAll(getEvents(direction, half));
     }
     return events;
   }

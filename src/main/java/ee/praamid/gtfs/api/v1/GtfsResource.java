@@ -48,7 +48,7 @@ public class GtfsResource {
   @GET
   @Produces(ZIP)
   @Operation(summary = "Get the GTFS feed",
-      description = "The GTFS Schedule archive of the confirmed departures from today to"
+      description = "The GTFS Schedule archive of the departures from today to"
           + " feed.days days ahead. Served as built for feed.cache-duration, then rebuilt, from"
           + " timetable data that may be up to praamid-client.cache-duration old.")
   @APIResponse(responseCode = "200", description = "The feed, as a gtfs.zip attachment",

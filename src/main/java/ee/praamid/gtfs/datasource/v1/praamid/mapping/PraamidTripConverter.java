@@ -51,8 +51,9 @@ final class PraamidTripConverter {
   }
 
   /**
-   * The sign shows where the boat is going: the far port's name as the API spells it, falling back
-   * to the name we hold ourselves.
+   * The sign shows where the boat is going: the far port's name as the port table holds it
+   * ({@code Heltermaa sadam}, where the API says {@code Heltermaa}), falling back to the API's name
+   * for a port the table does not know.
    */
   private static String getHeadsign(Direction direction) {
     Port port = direction.getToPort();

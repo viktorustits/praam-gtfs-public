@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ee.praamid.gtfs.datasource.v1.praamid.MockPraamidApi;
+import io.quarkus.test.common.ResourceArg;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusIntegrationTest;
 import io.restassured.response.Response;
@@ -27,9 +28,13 @@ import org.junit.jupiter.api.Test;
  * only if it was registered at build time (build.gradle, generateNativeImageMetadata). Building a
  * feed goes through all of it: the Praamid client, the conversion, and OneBusAway writing every
  * file of the archive.
+ *
+ * <p>The feed is today's, so the mock moves its recording to start today: every file has records
+ * whenever the test runs.
  */
 @QuarkusIntegrationTest
-@WithTestResource(MockPraamidApi.class)
+@WithTestResource(value = MockPraamidApi.class,
+    initArgs = @ResourceArg(name = MockPraamidApi.STARTING_TODAY, value = "true"))
 class PackagedApplicationIT {
 
   private static final List<String> FEED_FILES = List.of("feed_info.txt", "agency.txt",

@@ -7,16 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ee.praamid.gtfs.storage.FileStorage;
-import ee.praamid.gtfs.storage.LocalFileStorage;
-import ee.praamid.gtfs.storage.StubFileStorageConfig;
 import ee.praamid.gtfs.datasource.v1.DataSource;
 import ee.praamid.gtfs.logging.ApiError;
 import ee.praamid.gtfs.logging.ApiException;
 import ee.praamid.gtfs.logging.ApplicationError;
 import ee.praamid.gtfs.logging.ApplicationException;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -25,16 +20,17 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.onebusaway.gtfs.impl.GtfsDaoImpl;
 import org.onebusaway.gtfs.model.FeedInfo;
 import org.onebusaway.gtfs.services.GtfsDao;
 import org.onebusaway.gtfs.services.GtfsMutableDao;
 
 /**
- * The service on its own: a fixed clock, and a data source that answers with a feed from memory.
- * How a source makes its feed is the source's business, and tested with it.
+ * The service on its own: a fixed clock, a data source that answers with a feed from memory, and
+ * a storage that only notes what it was handed. How a source makes its feed, and how a storage
+ * keeps its copies, are theirs to test.
  */
 class GtfsFeedServiceTest {
 
@@ -44,8 +40,7 @@ class GtfsFeedServiceTest {
 
   private static final LocalDate DAY = LocalDate.of(2026, 8, 31);
 
-  @TempDir
-  Path storageDir;
+  private final RecordingStorage storage = new RecordingStorage();
 
   /** The source makes the timetable; the service describes the feed as this application's. */
   @Test
@@ -124,21 +119,21 @@ class GtfsFeedServiceTest {
     assertEquals(ApiError.FEED_SOURCE_DATA_INVALID, failure.getError());
   }
 
-  /** A copy for tracing, named after the window, prefixed with when it was served. */
+  /** A copy for tracing, named after the window it covers: the storage adds when it was saved. */
   @Test
-  void savesACopyOfTheCurrentArchiveForTracing() throws IOException {
+  void savesACopyOfTheCurrentArchiveForTracing() {
     byte[] archive = service(new FakeDataSource(), 2).currentArchive();
 
-    assertArrayEquals(archive,
-        Files.readAllBytes(storageDir.resolve("20260830T223000.000Z_gtfs_2026-08-31_2026-09-02.zip")));
+    assertEquals(List.of("gtfs_2026-08-31_2026-09-02.zip"), storage.names);
+    assertArrayEquals(archive, storage.contents.get(0));
   }
 
   /**
-   * The saved copies are a trace only: outside Quarkus, with no cache, every request builds the
-   * feed from the source again. The same feed builds the same archive, so it is saved once.
+   * Outside Quarkus there is no cache: every request builds the feed again, the same feed giving
+   * the same archive, and hands it to the storage, whose business it is not to keep it twice.
    */
   @Test
-  void buildsTheCurrentArchiveAfreshOnEveryRequestButSavesTheSameOneOnce() throws IOException {
+  void buildsAndSavesTheCurrentArchiveOnEveryRequestOutsideTheCache() {
     FakeDataSource source = new FakeDataSource();
     GtfsFeedService service = service(source, 2);
 
@@ -147,34 +142,27 @@ class GtfsFeedServiceTest {
 
     assertEquals(2, source.loads.size());
     assertArrayEquals(first, second);
-    try (var files = Files.list(storageDir)) {
-      assertEquals(1, files.count());
-    }
+    assertEquals(2, storage.names.size());
   }
 
   /** Storage is optional: with it off, the archive is served all the same. */
   @Test
-  void servesTheCurrentArchiveWithStorageDisabled() throws IOException {
+  void servesTheCurrentArchiveWithStorageDisabled() {
     GtfsFeedService service = service(new FakeDataSource(), 2);
     service.fileStorage = FileStorage.disabled();
 
     assertTrue(service.currentArchive().length > 0);
-    try (var files = Files.list(storageDir)) {
-      assertEquals(0, files.count());
-    }
   }
 
   @Test
-  void savesNothingWhenTheSourceIsDown() throws IOException {
+  void savesNothingWhenTheSourceIsDown() {
     FakeDataSource source = new FakeDataSource();
     source.failure = ApplicationError.DATA_SOURCE_UNAVAILABLE.withArgs("The source", "refused");
 
     ApiException failure =
         assertThrows(ApiException.class, () -> service(source, 0).currentArchive());
     assertEquals(ApiError.FEED_SOURCE_UNAVAILABLE, failure.getError());
-    try (var files = Files.list(storageDir)) {
-      assertEquals(0, files.count());
-    }
+    assertEquals(List.of(), storage.names);
   }
 
   /** A backwards range is the caller's mistake, not the source's: reported as such, nothing loaded. */
@@ -196,8 +184,26 @@ class GtfsFeedServiceTest {
     service.clock = LATE_EVENING_UTC;
     service.config = new StubFeedConfig(days, Duration.ZERO);
     service.publisher = StubFeedPublisherConfig.withoutContact();
-    service.fileStorage = new LocalFileStorage(StubFileStorageConfig.enabledIn(storageDir), LATE_EVENING_UTC);
+    service.fileStorage = storage;
     return service;
+  }
+
+  /** Notes every file it is handed, and keeps nothing. */
+  private static class RecordingStorage implements FileStorage {
+
+    final List<String> names = new ArrayList<>();
+    final List<byte[]> contents = new ArrayList<>();
+
+    @Override
+    public Optional<String> save(String name, byte[] content) {
+      names.add(name);
+      contents.add(content);
+      return Optional.of(name);
+    }
+
+    @Override
+    public void cleanUp() {
+    }
   }
 
   /** A source on Tallinn's clock, answering with the same feed and remembering what it loaded. */

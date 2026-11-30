@@ -1,6 +1,7 @@
 plugins {
   id 'java'
   id 'io.quarkus'
+  id 'jacoco'
 }
 
 repositories {
@@ -31,6 +32,9 @@ dependencies {
   implementation 'commons-io:commons-io'
   testImplementation 'io.quarkus:quarkus-junit'
   testImplementation 'io.rest-assured:rest-assured'
+  // Coverage of the @QuarkusTest classes, which the JaCoCo agent cannot see: see the coverage
+  // section below
+  testImplementation 'io.quarkus:quarkus-jacoco'
   // A real MinIO-compatible server (pgsty/silo) for MinioFileStorageTest; its tests are skipped
   // where Docker is not running
   testImplementation 'org.testcontainers:testcontainers'
@@ -140,3 +144,30 @@ def generateNativeImageMetadata = tasks.register('generateNativeImageMetadata') 
 }
 
 sourceSets.main.resources.srcDir(generateNativeImageMetadata)
+
+// Coverage: ./gradlew test writes build/reports/jacoco/test/html/index.html (and an XML report
+// beside it for tools). Its data comes from two places, because Quarkus rewrites the classes it
+// loads for a @QuarkusTest, and the JaCoCo agent could then no longer match them with the compiled
+// classes: the plain unit tests are recorded by the agent, which leaves Quarkus's class loader
+// alone, and the @QuarkusTest classes by quarkus-jacoco, which records against the classes as
+// compiled (its quarkus.jacoco.* settings are in application.properties). The report merges both.
+def quarkusCoverageData = layout.buildDirectory.file('jacoco/quarkus.exec')
+
+tasks.named('test') {
+  jacoco {
+    excludeClassLoaders = ['*QuarkusClassLoader']
+  }
+  // quarkus-jacoco appends, so that each Quarkus restart adds to the run's data: start empty
+  doFirst {
+    quarkusCoverageData.get().asFile.delete()
+  }
+  finalizedBy 'jacocoTestReport'
+}
+
+tasks.named('jacocoTestReport', JacocoReport) {
+  executionData.from(quarkusCoverageData)
+  reports {
+    xml.required = true
+    html.required = true
+  }
+}

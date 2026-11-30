@@ -3,12 +3,14 @@ package ee.praamid.gtfs.gtfs.archive;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import ee.praamid.gtfs.ZipContents;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -42,7 +44,8 @@ class GtfsArchiveTest {
     Path written = dir.resolve("feed.zip");
     GtfsArchive.write(feed(), written);
 
-    assertEquals(entries(Files.readAllBytes(written)), entries(GtfsArchive.toZipBytes(feed())));
+    assertEquals(List.copyOf(ZipContents.read(Files.readAllBytes(written)).entrySet()),
+        List.copyOf(ZipContents.read(GtfsArchive.toZipBytes(feed())).entrySet()));
   }
 
   @Test
@@ -63,16 +66,5 @@ class GtfsArchiveTest {
     GtfsDaoImpl feed = new GtfsDaoImpl();
     feed.saveEntity(agency);
     return feed;
-  }
-
-  /** Each entry's name and content, in the archive's order. */
-  private static Map<String, String> entries(byte[] archive) throws IOException {
-    Map<String, String> entries = new LinkedHashMap<>();
-    try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(archive))) {
-      for (ZipEntry entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
-        entries.put(entry.getName(), new String(zip.readAllBytes()));
-      }
-    }
-    return entries;
   }
 }

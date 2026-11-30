@@ -42,10 +42,14 @@ import tools.jackson.databind.node.ObjectNode;
  *       {@code XX-events.json} that depart between {@code departure-date-from} and
  *       {@code departure-date-to} (both inclusive, on the agency's clock), as the API does: its
  *       {@code totalCount} is how many of the recorded events match, and at most
- *       {@value #PAGE_LIMIT} of them are answered. The other query parameters are not applied, but
- *       every events query is recorded, for {@link #eventQueries()}; without both dates the file is
- *       answered as recorded.</li>
+ *       {@value #PAGE_LIMIT} of them are answered. The other query parameters are not applied;
+ *       without both dates the file is answered as recorded.</li>
  * </ul>
+ *
+ * <p>Every request is recorded, for {@link #requests()} and {@link #eventQueries()}.
+ *
+ * <p>The recording is a sample, not a whole timetable: each direction's file is one answer of
+ * {@value #PAGE_LIMIT} events, the most the API gives, spread unevenly over the month.
  *
  * <p>Every answer carries the content security policy three times over, about 10 KB of headers,
  * as praamid.ee's do: more than the REST client accepts by default.
@@ -53,7 +57,8 @@ import tools.jackson.databind.node.ObjectNode;
  * <p>The recorded events depart from {@value #RECORDED_FROM_TEXT} on. A test of the current feed,
  * whose window starts today, passes the init arg {@value #STARTING_TODAY}: every event is then
  * moved by whole days so that the recording starts today, and the feed has sailings whenever the
- * test runs.
+ * test runs. With the init arg {@value #DOWN}, every request is answered {@code 503}, as by an
+ * API that is down.
  *
  * <p>Use with {@code @WithTestResource(MockPraamidApi.class)} on a {@code @QuarkusTest}.
  */
@@ -64,6 +69,9 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
 
   /** Init arg: {@code true} moves the recorded events so that they start today. */
   public static final String STARTING_TODAY = "starting-today";
+
+  /** Init arg: {@code true} answers every request with {@code 503 Service Unavailable}. */
+  public static final String DOWN = "down";
 
   private static final String RECORDED_FROM_TEXT = "2026-11-12";
   /** The first departure date among the recorded events. */
@@ -81,20 +89,34 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
   private static final String CONFIGURATION_URL =
       "praamid-client.base-url";
 
-  /** The query of every events request, in the order received. */
-  private static final List<Map<String, String>> EVENT_QUERIES = new CopyOnWriteArrayList<>();
+  /** Every request received, in order. */
+  private static final List<Request> REQUESTS = new CopyOnWriteArrayList<>();
 
   private HttpServer server;
   /** How many days every recorded event is moved by; none unless {@value #STARTING_TODAY}. */
   private long shiftDays;
+  /** Whether every request is answered {@code 503}: {@value #DOWN}. */
+  private boolean down;
 
-  /** The query parameters of every events request received since {@link #clearEventQueries()}. */
-  public static List<Map<String, String>> eventQueries() {
-    return List.copyOf(EVENT_QUERIES);
+  /** A request received: its path, such as {@code /online/events}, and its decoded query. */
+  public record Request(String path, Map<String, String> query) {
   }
 
-  public static void clearEventQueries() {
-    EVENT_QUERIES.clear();
+  /** Every request received since {@link #clearRequests()}, in order. */
+  public static List<Request> requests() {
+    return List.copyOf(REQUESTS);
+  }
+
+  /** The query parameters of every events request received since {@link #clearRequests()}. */
+  public static List<Map<String, String>> eventQueries() {
+    return REQUESTS.stream()
+        .filter(request -> request.path().equals("/online/events"))
+        .map(Request::query)
+        .toList();
+  }
+
+  public static void clearRequests() {
+    REQUESTS.clear();
   }
 
   @Override
@@ -102,6 +124,7 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
     if (Boolean.parseBoolean(initArgs.get(STARTING_TODAY))) {
       shiftDays = ChronoUnit.DAYS.between(RECORDED_FROM, LocalDate.now(PraamidAgency.TIMEZONE));
     }
+    down = Boolean.parseBoolean(initArgs.get(DOWN));
   }
 
   @Override
@@ -111,11 +134,12 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
     } catch (IOException e) {
       throw new UncheckedIOException("Could not start the mock Praamid API", e);
     }
-    server.createContext("/online/directions",
-        exchange -> respond(exchange, "directions.json", UnaryOperator.identity()));
+    server.createContext("/online/directions", exchange -> {
+      record(exchange);
+      respond(exchange, "directions.json", UnaryOperator.identity());
+    });
     server.createContext("/online/events", exchange -> {
-      Map<String, String> query = queryParams(exchange);
-      EVENT_QUERIES.add(query);
+      Map<String, String> query = record(exchange);
       respond(exchange,
           Optional.ofNullable(query.get("direction")).map(code -> code + "-events.json").orElse(null),
           body -> eventsDeparting(shifted(body, shiftDays), date(query, "departure-date-from"),
@@ -133,12 +157,23 @@ public class MockPraamidApi implements QuarkusTestResourceLifecycleManager {
     }
   }
 
-  private static void respond(HttpExchange exchange, String file, UnaryOperator<JsonNode> answer)
+  /** Records the request, handing back its query. */
+  private static Map<String, String> record(HttpExchange exchange) {
+    Map<String, String> query = queryParams(exchange);
+    REQUESTS.add(new Request(exchange.getRequestURI().getPath(), query));
+    return query;
+  }
+
+  private void respond(HttpExchange exchange, String file, UnaryOperator<JsonNode> answer)
       throws IOException {
     try (exchange) {
       exchange.getResponseHeaders().set("Content-Security-Policy", SECURITY_POLICY);
       exchange.getResponseHeaders().set("X-Content-Security-Policy", SECURITY_POLICY);
       exchange.getResponseHeaders().set("X-WebKit-CSP", SECURITY_POLICY);
+      if (down) {
+        exchange.sendResponseHeaders(503, -1);
+        return;
+      }
       InputStream recorded = file == null || !"GET".equals(exchange.getRequestMethod())
           ? null
           : MockPraamidApi.class.getResourceAsStream(MOCK_DATA + file);

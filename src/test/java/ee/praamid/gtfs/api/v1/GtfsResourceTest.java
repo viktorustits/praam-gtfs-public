@@ -2,9 +2,9 @@ package ee.praamid.gtfs.api.v1;
 
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import ee.praamid.gtfs.ZipContents;
 import ee.praamid.gtfs.storage.FileStorageConfig;
 import ee.praamid.gtfs.datasource.v1.praamid.MockPraamidApi;
 import io.quarkus.test.common.ResourceArg;
@@ -12,18 +12,13 @@ import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.response.Response;
 import jakarta.inject.Inject;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -41,9 +36,6 @@ import org.junit.jupiter.api.Test;
 @WithTestResource(value = MockPraamidApi.class,
     initArgs = @ResourceArg(name = MockPraamidApi.STARTING_TODAY, value = "true"))
 class GtfsResourceTest {
-
-  private static final List<String> FEED_FILES = List.of("agency.txt", "stops.txt",
-      "routes.txt", "trips.txt", "stop_times.txt", "calendar_dates.txt");
 
   @Inject
   FileStorageConfig storageConfig;
@@ -64,14 +56,13 @@ class GtfsResourceTest {
     assertEquals("attachment; filename=\"gtfs.zip\"", get().header("Content-Disposition"));
   }
 
+  /** Every file the feed is made of, and nothing else, each with records under its header. */
   @Test
-  void archiveHoldsEveryFeedFileAndNoneIsEmpty() {
-    Map<String, String> archive = archive(get());
+  void archiveHoldsEveryFeedFileWithRecords() {
+    Map<String, String> archive = ZipContents.read(get().asByteArray());
 
-    for (String file : FEED_FILES) {
-      assertTrue(archive.containsKey(file), file + " missing, archive held " + archive.keySet());
-      assertFalse(archive.get(file).isBlank(), file + " is empty");
-    }
+    assertEquals(ZipContents.FEED_FILES, archive.keySet().stream().sorted().toList());
+    assertEquals(List.of(), ZipContents.feedFilesWithoutRecords(archive));
   }
 
   /**
@@ -111,18 +102,5 @@ class GtfsResourceTest {
 
   private static Response get() {
     return given().when().get("/v1/gtfs");
-  }
-
-  private static Map<String, String> archive(Response response) {
-    Map<String, String> files = new LinkedHashMap<>();
-    try (ZipInputStream in = new ZipInputStream(new ByteArrayInputStream(response.asByteArray()))) {
-      for (ZipEntry entry = in.getNextEntry(); entry != null; entry = in.getNextEntry()) {
-        files.put(entry.getName(), new String(in.readAllBytes(), StandardCharsets.UTF_8));
-      }
-    } catch (IOException e) {
-      throw new AssertionError("the response body was not a readable zip", e);
-    }
-    assertFalse(files.isEmpty(), "the archive was empty");
-    return files;
   }
 }

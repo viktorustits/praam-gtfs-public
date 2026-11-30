@@ -9,6 +9,8 @@ import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.mobilitydata.gtfsvalidator.input.CountryCode;
 import org.mobilitydata.gtfsvalidator.notice.ResolvedNotice;
@@ -43,9 +45,36 @@ class FeedValidationTest {
     assertEquals(List.of(), errorCodes(notices), "unexpected errors: " + notices);
   }
 
+  /**
+   * Warnings and infos do not fail validation, so the ones expected are named here, and a new one
+   * fails the build instead of passing unnoticed:
+   *
+   * <ul>
+   *   <li>{@code unknown_column}: {@code feed_info.feed_id}, which the library always writes</li>
+   *   <li>{@code missing_feed_contact_email_and_url}: no {@code feed.publisher.contact-*} is
+   *       configured</li>
+   *   <li>{@code trip_coverage_not_active_for_next7_days}: the recording's, not the converter's.
+   *       Each direction's file is one answer of 100 events, the most the API gives, spread
+   *       unevenly over the month (48 trips on 13 November, 2 on 28 November), so the trips per
+   *       day swing too much for the validator to see a steady service</li>
+   * </ul>
+   */
+  @Test
+  void raisesOnlyTheExpectedWarnings() {
+    List<ResolvedNotice<ValidationNotice>> notices = FeedValidation.validate(feed(), ESTONIA, FROM);
+
+    assertEquals(Set.of("unknown_column", "missing_feed_contact_email_and_url",
+            "trip_coverage_not_active_for_next7_days"),
+        notices.stream()
+            .filter(notice -> !notice.isError())
+            .map(notice -> notice.getContext().getCode())
+            .collect(Collectors.toSet()),
+        "notices: " + notices);
+  }
+
   /** A check on the check: a feed with a dangling reference has to be caught. */
   @Test
-  void reportsATripPointingAtAnUnknownRoute() {
+  void reportsATripOnAnUndeclaredServiceDay() {
     GtfsDao feed = feed();
     Trip ghost = new Trip();
     ghost.setId(new AgencyAndId("TS", "GHOST"));

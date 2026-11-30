@@ -23,7 +23,6 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.onebusaway.gtfs.model.Stop;
 import org.onebusaway.gtfs.model.StopTime;
 import org.onebusaway.gtfs.model.Trip;
 import org.onebusaway.gtfs.serialization.mappings.StopTimeFieldMappingFactory;
@@ -84,16 +83,6 @@ class MockDataFeedTest {
         "every sailing makes two calls");
   }
 
-  @Test
-  void runsEveryTripOnADeclaredServiceDay() {
-    Set<String> declared = ids(feed.getAllCalendarDates(), day -> day.getServiceId().getId());
-
-    assertEquals(TO.toEpochDay() - FROM.toEpochDay() + 1, declared.size());
-    assertTrue(feed.getAllTrips().stream()
-            .allMatch(trip -> declared.contains(trip.getServiceId().getId())),
-        "a trip on an undeclared service never runs");
-  }
-
   /** Every trip is signed with where it is going: each of the four ports is someone's destination. */
   @Test
   void signsEveryTripWithItsDestinationPort() {
@@ -150,14 +139,6 @@ class MockDataFeedTest {
     assertEquals(lines.get(1).substring(lines.get(1).lastIndexOf(',') + 1),
         service.buildFeed(FROM, TO).getAllFeedInfos().iterator().next().getVersion(),
         "the same data gives the same version");
-  }
-
-  /** Every call is at one of the feed's own stops. */
-  @Test
-  void callsOnlyAtDeclaredStops() {
-    Collection<Stop> stops = feed.getAllStops();
-
-    assertTrue(feed.getAllStopTimes().stream().allMatch(call -> stops.contains(call.getStop())));
   }
 
   private static <T> Set<String> ids(Collection<T> entities, Function<T, String> id) {

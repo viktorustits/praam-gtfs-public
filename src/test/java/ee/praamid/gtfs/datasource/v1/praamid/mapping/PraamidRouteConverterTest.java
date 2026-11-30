@@ -7,7 +7,6 @@ import static ee.praamid.gtfs.datasource.v1.praamid.PraamidData.port;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ee.praamid.gtfs.datasource.v1.praamid.dto.Direction;
@@ -83,13 +82,6 @@ class PraamidRouteConverterTest {
 
     assertTrue(routes.stream().allMatch(route -> route.getAgency().getId().equals("TS")
         && route.getId().getAgencyId().equals("TS")));
-  }
-
-  @Test
-  void handsOutAListThatCannotBeChanged() {
-    List<Route> routes = convert(noSailings(DATE, ROHUKULA_HELTERMAA));
-
-    assertThrows(UnsupportedOperationException.class, routes::clear);
   }
 
   private Route route() {

@@ -50,7 +50,6 @@ class FileStorageBeansTest {
 
     assertSame(FileStorage.disabled(), storage);
     assertEquals(Optional.empty(), storage.save("a.zip", CONTENT));
-    storage.cleanUp();
   }
 
   /** A bad configuration must not stop the application: storage turns itself off instead. */

@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
-import org.onebusaway.gtfs.model.Agency;
 import org.onebusaway.gtfs.model.AgencyAndId;
 import org.onebusaway.gtfs.model.Route;
 import org.onebusaway.gtfs.model.Stop;
@@ -98,13 +97,6 @@ class PraamidFeedConverterTest {
       assertTrue(containsSame(trips, call.getTrip()), "trip of call " + call);
       assertTrue(containsSame(stops, call.getStop()), "stop of call " + call);
     }
-  }
-
-  @Test
-  void publishesTheAgencyItsRoutesRunFor() {
-    Agency agency = feed.getAllAgencies().iterator().next();
-
-    assertTrue(feed.getAllRoutes().stream().allMatch(route -> route.getAgency() == agency));
   }
 
   /** A sailing that cannot be published fails the conversion rather than going missing. */

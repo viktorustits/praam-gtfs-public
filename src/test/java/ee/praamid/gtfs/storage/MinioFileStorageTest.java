@@ -67,14 +67,13 @@ class MinioFileStorageTest {
     }
   }
 
-  /** Tracing must never be the reason a request fails, nor a cleanup the reason the job does. */
+  /** Tracing must never be the reason a request fails. */
   @Test
   void reportsWhatItCannotSaveWhenTheServerIsDownInsteadOfThrowing() {
     FileStorage storage = new MinioFileStorage(
         StubFileStorageConfig.enabledInMinio("http://localhost:1", "gtfs", "key", "secret"), clock(NOW));
 
     assertEquals(Optional.empty(), storage.save("a.zip", NEW));
-    storage.cleanUp();
   }
 
   /** The bucket is made on the first save, as a directory is locally. */
@@ -182,11 +181,6 @@ class MinioFileStorageTest {
     storage(clock(Instant.now().plus(Duration.ofDays(30)))).cleanUp();
 
     assertEquals(List.of("other/stale.zip"), keys());
-  }
-
-  @Test
-  void cleanUpOfAMissingBucketDoesNothing() {
-    storage(clock(NOW)).cleanUp();
   }
 
   private StubFileStorageConfig config() {

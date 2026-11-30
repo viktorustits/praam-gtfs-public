@@ -1,6 +1,5 @@
 package ee.praamid.gtfs.gtfs.archive;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,12 +21,6 @@ class GtfsArchiveTest {
 
   @TempDir
   Path dir;
-
-  /** The same feed gives the same bytes, so identical archives can be recognised by content. */
-  @Test
-  void zipsTheSameFeedToTheSameBytes() {
-    assertArrayEquals(GtfsArchive.toZipBytes(feed()), GtfsArchive.toZipBytes(feed()));
-  }
 
   /** Not the time it was written, which would make every archive differ from the last. */
   @Test

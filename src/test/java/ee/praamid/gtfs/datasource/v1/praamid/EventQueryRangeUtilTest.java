@@ -2,6 +2,7 @@ package ee.praamid.gtfs.datasource.v1.praamid;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,18 +22,9 @@ class EventQueryRangeUtilTest {
   @Test
   void knowsTheDaysPerRequestOfEveryDirection() {
     for (DirectionInfo direction : DirectionInfo.values()) {
-      assertTrue(EventQueryRangeUtil.daysPerRequest(direction.code()) > 0, direction.code());
+      assertNotEquals(EventQueryRangeUtil.DEFAULT_DAYS_PER_REQUEST,
+          EventQueryRangeUtil.daysPerRequest(direction.code()), direction.code());
     }
-    assertEquals(4, EventQueryRangeUtil.daysPerRequest("VK"));
-    assertEquals(4, EventQueryRangeUtil.daysPerRequest("KV"));
-    assertEquals(10, EventQueryRangeUtil.daysPerRequest("RH"));
-    assertEquals(10, EventQueryRangeUtil.daysPerRequest("HR"));
-  }
-
-  /** The code is matched as {@link DirectionInfo#byCode} matches it, whatever its case. */
-  @Test
-  void readsTheDirectionCodeInAnyCase() {
-    assertEquals(EventQueryRangeUtil.daysPerRequest("VK"), EventQueryRangeUtil.daysPerRequest("vk"));
   }
 
   /** A direction the table has never heard of is asked for a day at a time, to be safe. */

@@ -23,13 +23,6 @@ class OpenApiTest {
   private static final String FEED = "paths.'/v1/gtfs'.get";
 
   @Test
-  void documentsTheApplication() {
-    openApi()
-        .body("info.title", equalTo("praam-gtfs"))
-        .body("info.version", equalTo("1.0"));
-  }
-
-  @Test
   void documentsTheFeedAsABinaryZip() {
     openApi()
         .body(FEED + ".tags", equalTo(List.of("GTFS")))

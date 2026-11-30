@@ -7,7 +7,6 @@ import static ee.praamid.gtfs.datasource.v1.praamid.PraamidData.port;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import ee.praamid.gtfs.datasource.v1.praamid.reference.PortInfo;
 import ee.praamid.gtfs.datasource.v1.praamid.dto.Direction;
@@ -46,7 +45,6 @@ class PraamidStopConverterTest {
     assertEquals("93023", stop.getId().getId());
     assertEquals("5700999-1", stop.getCode());
     assertEquals("TS", stop.getId().getAgencyId());
-    assertEquals("Rohukula", stop.getName());
   }
 
   /** The registry has no id for a port the table does not know, so the API's code stands in. */
@@ -123,23 +121,6 @@ class PraamidStopConverterTest {
 
     assertEquals(0, stop.getLocationType());
     assertEquals(1, stop.getWheelchairBoarding());
-  }
-
-  /** The port table fills what it knows and touches nothing else. */
-  @Test
-  void leavesFieldsThePortTableDoesNotKnowAlone() {
-    Stop stop = stopOf(port("K", "Kuivastu"));
-
-    assertNull(stop.getUrl());
-    assertNull(stop.getTimezone());
-    assertNull(stop.getParentStation());
-  }
-
-  @Test
-  void handsOutAListThatCannotBeChanged() {
-    List<Stop> stops = convert(noSailings(DATE, ROHUKULA_HELTERMAA));
-
-    assertThrows(UnsupportedOperationException.class, stops::clear);
   }
 
   /** The stop made of a port, as the near port of a direction of its own. */

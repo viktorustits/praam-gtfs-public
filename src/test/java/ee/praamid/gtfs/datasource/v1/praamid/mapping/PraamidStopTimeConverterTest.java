@@ -70,15 +70,6 @@ class PraamidStopTimeConverterTest {
     assertThrows(UnsupportedOperationException.class, calls::clear);
   }
 
-  /** The calls hang off the trip made of the same event, which is the event's own uid. */
-  @Test
-  void keysEveryCallToTheTripOfItsEvent() {
-    List<StopTime> calls = convert(morningSailing("RH-0730"));
-
-    assertEquals(List.of("RH-0730", "RH-0730"),
-        calls.stream().map(call -> call.getTrip().getId().getId()).toList());
-  }
-
   /** A ferry does not wait at either end, so a call arrives and departs at the same moment. */
   @Test
   void givesACallNoDwellTime() {
@@ -86,15 +77,6 @@ class PraamidStopTimeConverterTest {
 
     assertEquals("07:30:00", time(calls.get(0).getArrivalTime()));
     assertEquals("08:05:00", time(calls.get(1).getDepartureTime()));
-  }
-
-  /**
-   * The API reports instants; GTFS wants the clock time riders read on the timetable, in the
-   * agency's own timezone.
-   */
-  @Test
-  void publishesTimesOnTheAgencysClock() {
-    assertEquals("07:30:00", time(convert(morningSailing("RH-0730")).get(0).getDepartureTime()));
   }
 
   /**

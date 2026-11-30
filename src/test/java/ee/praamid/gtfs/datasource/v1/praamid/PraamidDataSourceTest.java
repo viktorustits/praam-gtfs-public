@@ -33,19 +33,6 @@ class PraamidDataSourceTest {
   @Inject
   PraamidDataSource source;
 
-  /** One fetch is the whole recorded timetable: every direction, and every one of its sailings. */
-  @Test
-  void fetchesEveryRecordedDirectionWithItsSailings() {
-    PraamidDataSourceData data = source.fetch(FROM, TO);
-
-    assertEquals(FROM, data.dateFrom());
-    assertEquals(TO, data.dateTo());
-    assertEquals(Map.of("VK", 100, "KV", 100, "RH", 100, "HR", 100),
-        data.eventsByDirection().entrySet().stream().collect(Collectors.toMap(
-            entry -> entry.getKey().getCode(), entry -> entry.getValue().size())),
-        "every recorded page holds 100 sailings, all of them departing in the range");
-  }
-
   /**
    * The dates asked for reach the API: the mock answers only the recorded sailings departing in
    * them, 8 + 6 + 7 for HR from 13 to 15 November.

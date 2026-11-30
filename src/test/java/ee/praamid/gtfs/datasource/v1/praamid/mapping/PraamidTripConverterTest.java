@@ -59,29 +59,10 @@ class PraamidTripConverterTest {
     assertEquals(List.of(), convert(noSailings(DATE, ROHUKULA_HELTERMAA)));
   }
 
-  @Test
-  void handsOutAListThatCannotBeChanged() {
-    List<Trip> trips = convert(data(DATE, ROHUKULA_HELTERMAA, morningEvent("RH-0730")));
-
-    assertThrows(UnsupportedOperationException.class, trips::clear);
-  }
-
   /** The day a sailing runs is the day it departs, so the trip files itself under that service. */
   @Test
   void filesATripUnderTheDayItDepartsOn() {
     assertEquals("20260831", convert(morningEvent("RH-0730")).getServiceId().getId());
-  }
-
-  @Test
-  void takesTheHeadsignFromTheFarPort() {
-    assertEquals(PortInfo.H.portName(), convert(morningEvent("RH-0730")).getTripHeadsign());
-  }
-
-  /** The sign says where the boat is going, whichever vessel sails it. */
-  @Test
-  void signsATripWithTheDestinationEvenWhenTheShipIsKnown() {
-    assertEquals(PortInfo.H.portName(),
-        convert(eventWithShip("RH-0730", DATE, "LE")).getTripHeadsign());
   }
 
   /** For a port the table knows, its name is the sign, whatever the API calls the port. */

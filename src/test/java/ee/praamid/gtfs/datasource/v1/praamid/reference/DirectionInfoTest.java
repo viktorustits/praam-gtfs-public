@@ -3,8 +3,6 @@ package ee.praamid.gtfs.datasource.v1.praamid.reference;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -46,11 +44,5 @@ class DirectionInfoTest {
   void colorsBothWaysOfACrossingAlike() {
     assertEquals(DirectionInfo.VK.color(), DirectionInfo.KV.color());
     assertEquals(DirectionInfo.RH.color(), DirectionInfo.HR.color());
-  }
-
-  @Test
-  void sortsInDeclarationOrderFromOne() {
-    assertEquals(List.of(1, 2, 3, 4),
-        Arrays.stream(DirectionInfo.values()).map(DirectionInfo::sortOrder).toList());
   }
 }

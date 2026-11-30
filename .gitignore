@@ -44,3 +44,4 @@ nb-configuration.xml
 
 # Generated GTFS archives (file-storage.directory)
 /file-storage/
+/docs

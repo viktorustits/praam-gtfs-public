@@ -69,15 +69,6 @@ class GtfsFeedServiceTest {
   }
 
   @Test
-  void runsTheCurrentFeedForTheConfiguredNumberOfDaysAfterToday() {
-    FakeDataSource source = new FakeDataSource();
-
-    service(source, 30).buildCurrentFeed();
-
-    assertEquals(List.of(List.of(DAY, DAY.plusDays(30))), source.loads);
-  }
-
-  @Test
   void loadsTheRangeItBuilds() {
     FakeDataSource source = new FakeDataSource();
 

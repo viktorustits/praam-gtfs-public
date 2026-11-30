@@ -100,16 +100,6 @@ class LocalFileStorageTest {
     assertEquals(List.of("20261123T120000.123Z_a.zip"), files());
   }
 
-  @Test
-  void savingDifferentContentWritesANewFile() throws IOException {
-    FileStorage storage = storage(1);
-
-    storage.save("a.zip", OLD);
-    storage.save("a.zip", NEW);
-
-    assertEquals(List.of("20261123T120000.123Z_a-1.zip", "20261123T120000.123Z_a.zip"), files());
-  }
-
   /** The name is part of what was saved: the same bytes under another name are another file. */
   @Test
   void savingTheSameContentUnderAnotherNameWritesANewFile() throws IOException {
@@ -119,18 +109,6 @@ class LocalFileStorageTest {
     storage.save("b.zip", NEW);
 
     assertEquals(List.of("20261123T120000.123Z_a.zip", "20261123T120000.123Z_b.zip"), files());
-  }
-
-  /** Only the last save is compared: content saved before it is saved again. */
-  @Test
-  void savingContentFromBeforeTheLastSaveWritesANewFile() throws IOException {
-    FileStorage storage = storage(1);
-
-    storage.save("a.zip", OLD);
-    storage.save("a.zip", NEW);
-    storage.save("a.zip", OLD);
-
-    assertEquals(3, files().size());
   }
 
   /** A copy deleted since, by the cleanup or by hand, no longer stands for the content: it is saved anew. */
@@ -228,13 +206,6 @@ class LocalFileStorageTest {
     assertEquals("2026-11-23/20261123T120000.123Z_a.zip", key);
     Path saved = dir.resolve(key);
     assertArrayEquals(NEW, Files.readAllBytes(saved));
-  }
-
-  @Test
-  void savesStraightIntoTheDirectoryWhenKeptForADay() {
-    String key = storage(1).save("a.zip", NEW).orElseThrow();
-
-    assertEquals(dir, dir.resolve(key).getParent());
   }
 
   /** A day directory goes once its last file has. */

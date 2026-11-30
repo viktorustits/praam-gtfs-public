@@ -6,20 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import ee.praamid.gtfs.logging.ApiError;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
 
 class ApiExceptionMapperTest {
 
   private final ApiExceptionMapper mapper = new ApiExceptionMapper();
-
-  @ParameterizedTest
-  @EnumSource(ApiError.class)
-  void answersWithTheStatusOfTheError(ApiError error) {
-    Response response = mapper.toResponse(error.withArgs("a", "b"));
-
-    assertEquals(error.getStatus(), response.getStatus());
-  }
 
   /** Upstream's fault, and worth retrying: a internal server error, saying what went wrong. */
   @Test

@@ -11,6 +11,7 @@ import jakarta.ws.rs.Path;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 
 @RegisterRestClient(configKey = PraamidClientConfig.PREFIX)
+@Metered
 public interface PraamidOnlineClient {
 
   /**

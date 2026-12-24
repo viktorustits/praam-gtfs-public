@@ -161,6 +161,107 @@ then open Kibana at <http://localhost:5601> and, in Discover, create a data view
 `logs-praam_gtfs-*`. Against an Elasticsearch with security on, add `user`/`password` (or
 `api_key`) and `ssl_enabled` to the `elasticsearch` output in the pipeline.
 
+### Metrics over OpenTelemetry — `quarkus.otel.*`
+
+Optional, off by default. When enabled, `quarkus-opentelemetry` pushes the metrics it records out
+of the box over OTLP to an OpenTelemetry Collector, or anything else that accepts OTLP:
+
+- HTTP server: `http.server.request.duration` and related, per route and status
+- JVM: `jvm.memory.*`, `jvm.gc.duration`, `jvm.thread.count`, `jvm.cpu.*`, `jvm.class.*`…
+
+and one of the application's own:
+
+- `praamid.client.request.duration` (seconds): every request `PraamidOnlineClient` sends to the
+  Praamid API. Its count is the number of requests. Answers from the client's cache are not
+  requests and are not recorded. Attributes: `url.template` (`/events`, `/directions`) and, on a
+  failed request only, `error.type`: the HTTP status for an error answer (also as
+  `http.response.status_code`), or the exception class when there was no answer (timeout,
+  refused connection).
+
+They carry the service name `praam-gtfs` (from `quarkus.application.name`). Only metrics are
+sent: no traces and no logs.
+
+| Property | Value in `application.properties` | Description |
+|---|---|---|
+| `quarkus.otel.sdk.disabled` | `true` | Whether metrics are off. Turn them on with `QUARKUS_OTEL_SDK_DISABLED=false`. While off, nothing is recorded or sent. |
+| `quarkus.otel.exporter.otlp.endpoint` | `http://localhost:9090/api/v1/otlp` | Where metrics are sent: OTLP over HTTP (`http/protobuf`). The default is a Prometheus on the same machine, with its OTLP receiver on (`--web.enable-otlp-receiver`); a collector's is usually `http://<host>:4318`. Set it with `QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT`. For gRPC, also set `QUARKUS_OTEL_EXPORTER_OTLP_PROTOCOL=grpc` and use port `4317`. |
+| `quarkus.otel.metric.export.interval` | `60s` (default) | How often metrics are pushed. The unit is lowercase: with `5S` the application does not start. |
+| `quarkus.otel.traces.enabled` | `true` | Must be on: Quarkus records the HTTP server metrics through tracing. Fixed at build time. |
+| `quarkus.otel.traces.exporter`, `quarkus.otel.traces.sampler`, `quarkus.otel.propagators` | `none`, `always_off`, `none` | No traces are sampled or sent, and no trace header is added to requests to the Praamid API. |
+| `quarkus.otel.logs.enabled` | `false` | No logs over OTLP (they go to Logstash instead). Fixed at build time. |
+
+```shell
+QUARKUS_OTEL_SDK_DISABLED=false \
+QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318 \
+java -jar build/quarkus-app/quarkus-run.jar
+```
+
+### Prometheus queries
+
+For when the metrics end up in Prometheus. There, metric names get underscores and a unit, and the
+service name becomes `job`.
+
+#### Requests to the Praamid API
+
+```promql
+# Total since the application started
+sum by (url_template) (praamid_client_request_duration_seconds_count{job="praam-gtfs"})
+
+# In the last hour
+sum by (url_template) (increase(praamid_client_request_duration_seconds_count{job="praam-gtfs"}[1h]))
+
+# Average duration, in seconds
+sum by (url_template) (rate(praamid_client_request_duration_seconds_sum{job="praam-gtfs"}[5m]))
+/
+sum by (url_template) (rate(praamid_client_request_duration_seconds_count{job="praam-gtfs"}[5m]))
+
+# 95th percentile of the duration
+histogram_quantile(0.95, sum by (le, url_template) (rate(praamid_client_request_duration_seconds_bucket{job="praam-gtfs"}[5m])))
+
+# Failed in the last hour, by HTTP status or exception
+sum by (url_template, error_type) (increase(praamid_client_request_duration_seconds_count{job="praam-gtfs", error_type!=""}[1h]))
+```
+
+#### Requests to the application
+
+```promql
+# Total since the application started
+sum by (http_route, http_response_status_code) (http_server_request_duration_seconds_count{job="praam-gtfs"})
+
+# Feed downloads in the last hour
+sum(increase(http_server_request_duration_seconds_count{job="praam-gtfs", http_route="/v1/gtfs"}[1h]))
+
+# Average duration, in seconds
+sum by (http_route) (rate(http_server_request_duration_seconds_sum{job="praam-gtfs"}[5m]))
+/
+sum by (http_route) (rate(http_server_request_duration_seconds_count{job="praam-gtfs"}[5m]))
+
+# 95th percentile of the duration
+histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket{job="praam-gtfs"}[5m])))
+
+# Error answers (4xx, 5xx) in the last hour
+sum by (http_route, http_response_status_code) (increase(http_server_request_duration_seconds_count{job="praam-gtfs", http_response_status_code=~"[45].."}[1h]))
+```
+
+#### Both on one graph, and the JVM
+
+```promql
+# Requests to the Praamid API and to the application, joined with `or`
+sum by (url_template) (praamid_client_request_duration_seconds_count{job="praam-gtfs"})
+or
+sum by (http_route) (http_server_request_duration_seconds_count{job="praam-gtfs"})
+
+# Memory used, in bytes (heap and non-heap)
+sum by (jvm_memory_type) (jvm_memory_used_bytes{job="praam-gtfs"})
+```
+
+Reading the results:
+
+- Answers from the cache are not requests to the Praamid API, so their number stays low.
+- A duration graph has gaps where there were no requests in the window; widen `[5m]` to `[1h]`.
+- `increase` is an estimate: it can be fractional, and misses what happened before the first push.
+  For exact counts, use the totals.
+
 ## API documentation
 
 The API is described by an OpenAPI document, served with Swagger UI in every profile

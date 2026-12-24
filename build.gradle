@@ -26,6 +26,8 @@ dependencies {
   implementation 'io.quarkus:quarkus-logging-json'
   // OpenAPI document at /q/openapi and Swagger UI at /q/swagger-ui
   implementation 'io.quarkus:quarkus-smallrye-openapi'
+  // Metrics, exported over OTLP (quarkus.otel.*)
+  implementation 'io.quarkus:quarkus-opentelemetry'
   // MinIO, one of the places file-storage can keep its copies (file-storage.type=minio)
   implementation 'io.minio:minio:9.0.4'
   // File handling for LocalFileStorage and GtfsArchive (version from the Quarkus BOM)

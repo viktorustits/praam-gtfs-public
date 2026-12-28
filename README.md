@@ -142,25 +142,6 @@ reconnects on its own once Logstash is back.
 | `quarkus.log.socket.async.*` | `enabled=true`, `overflow=discard` | Send from a queue; drop records instead of blocking when it is full. |
 | `quarkus.log.console.json.enabled` | `false` | Keeps the console in plain text: with `quarkus-logging-json` present it would otherwise switch to JSON. |
 
-The `logstash/` directory has what the receiving end needs:
-
-| File | What |
-|---|---|
-| `logstash/pipeline/praam-gtfs.conf` | The pipeline: a `tcp` input on port 4560 with the `json_lines` codec, and an Elasticsearch output into the data stream `logs-praam_gtfs-default`. The Elasticsearch address comes from `ELASTICSEARCH_HOSTS` (default `http://elasticsearch:9200`), the namespace from `LOG_NAMESPACE`. |
-| `logstash/config/logstash.yml` | Logstash settings for the container. |
-| `logstash/docker-compose.yml` | A local Elasticsearch, Logstash and Kibana (version `ELK_VERSION`, default `8.17.4`), with Elasticsearch security off: for local use only. |
-
-To try it locally:
-
-```shell
-docker compose -f logstash/docker-compose.yml up -d
-QUARKUS_LOG_SOCKET_ENABLED=true ./gradlew quarkusDev
-```
-
-then open Kibana at <http://localhost:5601> and, in Discover, create a data view for
-`logs-praam_gtfs-*`. Against an Elasticsearch with security on, add `user`/`password` (or
-`api_key`) and `ssl_enabled` to the `elasticsearch` output in the pipeline.
-
 ### Metrics over OpenTelemetry — `quarkus.otel.*`
 
 Optional, off by default. When enabled, `quarkus-opentelemetry` pushes the metrics it records out
